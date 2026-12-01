@@ -1,0 +1,783 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<title>Дорога до Яркого — промо-игра для «Трассы 2» · GOGGY’CO × Okko</title>
+<meta name="description" content="Браузерная промо-игра для сериала «Трасса 2»: прототип, площадки, движок, механики и сроки.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="../../fonts/eurostile-ext-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>#allrecords,.t-records,.t-rec,.t123,.t-container_100,.t-width_100{overflow:visible!important}#gc{box-sizing:border-box;position:relative;text-align:left}#gc :where(div,section,header,footer,nav,main,p,h1,h2,h3,h4,ul,ol,li,span,a,small,b,strong,em,i,label,button){font-family:inherit;color:inherit}
+
+@font-face{font-family:"Eurostile Ext";src:url("../../fonts/eurostile-ext-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Eurostile Ext";src:url("../../fonts/eurostile-ext-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Gotham Pro";src:url("../../fonts/gotham-pro-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gotham Pro";src:url("../../fonts/gotham-pro-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@property --wipe{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+:root{
+  --ink:#000;--deep:#101011;--card:#151418;--card2:#1b1a1d;
+  --violet:#4a44f3;--violet-soft:#7586f9;--violet-deep:#4116c9;
+  --amber:#ffc46b;--red:#f25857;
+  --mist:rgba(255,255,255,.56);--body:rgba(255,255,255,.8);--line:rgba(255,255,255,.12);
+  --grad-active:linear-gradient(270deg,rgba(0,0,0,0) 0%,#4116c9 16%,#8d9df5 50%,#4116c9 83%,rgba(0,0,0,0) 100%);
+  --f-display:"Eurostile Ext","Arial Black",sans-serif;--f-body:"Gotham Pro",Arial,sans-serif;
+  --r-lg:24px;--r-md:16px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+#gc *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{margin:0}
+body{background:var(--ink);color:#fff;font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 55% at 0% 100%,rgba(65,22,201,.32),transparent 70%),radial-gradient(60% 50% at 100% 0%,rgba(74,68,243,.45),transparent 70%),var(--ink)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),rgba(255,255,255,.03) calc(100%/12 - 1px) calc(100%/12));-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+#gc a{color:inherit}
+#gc .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#gc .nw{white-space:nowrap}
+#gc .okko-mark{display:inline-block;height:.74em;width:2.0768em;vertical-align:-.03em;fill:currentColor}
+#gc .eyebrow{font:500 12px/1 var(--f-display);letter-spacing:.24em;text-transform:uppercase;color:var(--violet-soft);margin:0 0 18px}
+#gc h1,#gc h2,#gc h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;margin:0;letter-spacing:.01em}
+#gc h2{font-size:clamp(28px,4.2vw,56px);line-height:1.02;max-width:18ch;text-wrap:balance}
+#gc h2 em{font-style:normal;color:var(--violet-soft)}
+#gc h3{font-size:clamp(17px,1.5vw,21px);line-height:1.15}
+#gc .lead{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--body);max-width:62ch;margin:22px 0 0;text-wrap:pretty}
+#gc section{position:relative;padding:clamp(80px,11vw,150px) 0 0}
+#gc .sec-head{margin-bottom:clamp(36px,5vw,64px)}
+
+/* ---------- header ---------- */
+#gc .top{position:fixed;top:14px;left:0;right:0;z-index:30;pointer-events:none}
+#gc .top .wrap{display:flex;align-items:center;gap:16px}
+#gc .cap{pointer-events:auto;background:rgba(16,16,17,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px}
+#gc .brand{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 18px}
+#gc .logo-goggy{height:16px;width:auto;display:block;fill:#fff}
+#gc .logo-okko{height:19px;width:auto;display:block;fill:#fff;transform:translateY(-8%)}
+#gc .xm{width:9px;height:9px;color:var(--mist)}
+#gc .pill-nav{display:flex;gap:2px;padding:5px;margin-left:auto;position:relative}
+#gc .pill-nav a{position:relative;z-index:1;font:500 13px var(--f-body);text-decoration:none;color:var(--mist);padding:8px 14px;border-radius:999px;transition:color .25s}
+#gc .pill-nav a.on,#gc .pill-nav a:hover{color:#fff}
+#gc .pill-nav .ind{position:absolute;bottom:4px;height:2px;left:0;width:0;background:var(--grad-active);transition:transform .35s var(--ease),width .35s var(--ease),opacity .2s;opacity:0}
+#gc .play-link{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-body);text-decoration:none;padding:13px 18px;transition:border-color .25s}
+#gc .play-link:hover{border-color:rgba(255,255,255,.4)}
+#gc .play-link i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(242,88,87,.7);animation:gcPulse 1.8s infinite}
+@keyframes gcPulse{70%{box-shadow:0 0 0 9px rgba(242,88,87,0)}100%{box-shadow:0 0 0 0 rgba(242,88,87,0)}}
+@media (max-width:960px){#gc .pill-nav{display:none}#gc .play-link{margin-left:auto}}
+@media (max-width:420px){#gc .brand{padding:9px 13px}#gc .play-link{padding:11px 14px;font-size:12px}}
+
+/* ---------- buttons ---------- */
+#gc .btn{display:inline-flex;align-items:center;gap:14px;font:500 15px var(--f-body);text-decoration:none;color:#fff;border-radius:999px;padding:8px 8px 8px 24px;border:1px solid var(--line);background:rgba(16,16,17,.6);cursor:pointer;transition:transform .3s var(--ease),border-color .3s,background .3s}
+#gc .btn b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:500;transition:transform .3s var(--ease)}
+#gc .btn:hover{border-color:rgba(255,255,255,.4)}
+#gc .btn:hover b{transform:translateX(3px)}
+#gc .btn.pri{background:var(--violet);border-color:var(--violet);box-shadow:0 10px 40px -10px rgba(74,68,243,.8)}
+#gc .btn.pri b{background:#fff;color:#000}
+#gc .btn.pri:hover{background:#5852ff}
+#gc .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- hero: a film poster made from a game frame ---------- */
+#gc .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gc .hero{position:relative;height:100svh;min-height:640px;padding:0!important;overflow:hidden;isolation:isolate;background:#000}
+#gc .hx{position:absolute;inset:0;z-index:0;container-type:size;overflow:hidden}
+#gc .hx-box{--fx1:43.75%;--fx2:56.15%;--fy:55%;position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);aspect-ratio:16/9;transform:translate(-50%,-50%) scale(calc(1 + var(--p,0)*.12)) translate3d(calc(var(--mx,0)*-6px),calc(var(--my,0)*-4px),0);transform-origin:50% 55%;will-change:transform}
+#gc .hx-road{position:absolute;inset:0;background:#000 var(--bg) center/100% 100% no-repeat}
+#gc .hx-fl{position:absolute;top:var(--fy);width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffaeb 0,rgba(255,240,210,.75) 12%,rgba(255,220,170,.18) 38%,transparent 70%);mix-blend-mode:screen;pointer-events:none}
+#gc .hx-fl.l{left:var(--fx1)}#gc .hx-fl.r{left:var(--fx2)}
+#gc .hx-streak{position:absolute;left:4%;right:4%;top:var(--fy);height:3px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(120,150,255,.55) 30%,rgba(225,232,255,.95) 50%,rgba(120,150,255,.55) 70%,transparent);filter:blur(1px);mix-blend-mode:screen;pointer-events:none}
+#gc .hx-streak.b{height:22px;filter:blur(14px);opacity:.55}
+#gc #snow{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+#gc .hx-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.78) 85%,#000 100%)}
+/* ignition: dark, the headlights flicker on towards the viewer */
+#gc .hero.ign .hx-road{animation:gcIgn 2.1s linear both}
+#gc .hero.ign .hx-fl,#gc .hero.ign .hx-streak{animation:gcFlash 2.1s linear both}
+@keyframes gcIgn{0%,22%{filter:brightness(0)}25%{filter:brightness(1.2)}29%{filter:brightness(.12)}33%{filter:brightness(.9)}36%{filter:brightness(.35)}46%{filter:brightness(1.1)}100%{filter:brightness(1)}}
+@keyframes gcFlash{0%,22%{opacity:0}25%{opacity:1}29%{opacity:.1}33%{opacity:.9}36%{opacity:.2}46%,100%{opacity:1}}
+#gc .hero-ui{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(100px,13vh,130px) 20px clamp(24px,5vh,48px);pointer-events:none}
+#gc .hero-ui a{pointer-events:auto}
+#gc .hp-top{transform:translateY(calc(var(--p,0)*-18vh));opacity:calc(1 - var(--p,0)*1.4)}
+#gc .hp-pre{margin:0;font:500 12px var(--f-display);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+#gc .hp-t{margin:2vh 0 0;font:900 clamp(40px,6.3vw,112px)/.92 var(--f-display);text-transform:uppercase;letter-spacing:.01em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+#gc .hp-t .ln{display:block;overflow:hidden;padding:.06em 0;margin:-.06em 0}
+#gc .hp-t .ln > span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+#gc .hero.go .hp-t .ln > span{transform:none}
+#gc .hp-tag{margin:2.4vh 0 0;font-size:clamp(15px,1.3vw,20px);color:rgba(255,255,255,.85)}
+#gc .hp-bot .btns{justify-content:center;margin:0 0 2.6vh}
+#gc .hp-bill{margin:0;font:500 11px/1.9 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#gc .hp-bill i{font-style:normal;color:rgba(255,255,255,.88)}
+#gc .hp-bill .d{margin:0 .3em;opacity:.5}
+#gc .hp-bill .nw{white-space:nowrap}
+#gc .hp-top,#gc .hp-bot{width:100%;max-width:100%;min-width:0}
+#gc .hp-pre,#gc .hp-tag,#gc .hp-bot{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#gc .hero.go .hp-pre{opacity:1;transform:none;transition-delay:1.2s}
+#gc .hero.go .hp-tag{opacity:1;transform:none;transition-delay:1.9s}
+#gc .hero.go .hp-bot{opacity:1;transform:none;transition-delay:2.2s}
+@media (max-width:760px){
+  #gc .hp-t{font-size:12.4vw}
+  #gc .hp-pre{font-size:10px;letter-spacing:.24em}
+  #gc .hp-bill{font-size:9.5px;letter-spacing:.16em}
+  #gc .hp-bot .btns{flex-wrap:wrap;gap:10px}
+  #gc .hp-bill .lg{white-space:normal}
+}
+/* ---------- reveal ---------- */
+#gc .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#gc .rv.in{opacity:1;transform:none}
+html:not(.js) #gc .rv{opacity:1;transform:none}
+
+/* ---------- play ---------- */
+#gc .screen{position:relative;border-radius:28px;padding:10px;background:linear-gradient(160deg,rgba(117,134,249,.5),rgba(255,255,255,.06) 30%,rgba(255,255,255,.04) 70%,rgba(74,68,243,.45));box-shadow:0 40px 120px -40px rgba(74,68,243,.7)}
+#gc .screen-in{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
+#gc .screen-in img,#gc .screen-in iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+#gc .screen-in img{transition:transform 1.6s var(--ease),filter .8s}
+#gc .screen:hover .screen-in img{transform:scale(1.03)}
+#gc .boot{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 55%,rgba(0,0,0,.15),rgba(0,0,0,.75));cursor:pointer;border:0;color:#fff;font:inherit;padding:0;width:100%}
+#gc .boot-in{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#gc .key{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .4s var(--ease),border-color .3s}
+#gc .key::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(117,134,249,.55);animation:gcRing 2.4s var(--ease) infinite}
+@keyframes gcRing{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+#gc .key svg{width:40px;height:40px;transition:transform .9s var(--ease)}
+#gc .boot:hover .key{transform:scale(1.06);border-color:#fff}
+#gc .boot:hover .key svg{transform:rotate(-35deg)}
+#gc .boot-t{font:900 clamp(16px,1.8vw,22px)/1.1 var(--f-display);text-transform:uppercase}
+#gc .boot-s{font-size:14px;color:var(--mist)}
+#gc .boot.starting .key svg{transform:rotate(-90deg)}
+#gc .boot.starting .key{animation:gcShake .12s linear 5}
+@keyframes gcShake{50%{transform:translate(1px,-1px) scale(1.04)}}
+#gc .play-bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-top:22px}
+#gc .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mist)}
+#gc .ctl span{display:inline-flex;align-items:center;gap:8px}
+#gc kbd{font:500 12px var(--f-body);color:#fff;border:1px solid rgba(255,255,255,.25);border-bottom-width:3px;border-radius:7px;padding:3px 8px;background:#111}
+#gc .mini-links{display:flex;gap:18px;font-size:14px}
+#gc .mini-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:border-color .25s}
+#gc .mini-links a:hover{border-color:var(--violet-soft)}
+#gc .note{margin-top:22px;font-size:14px;line-height:1.5;color:var(--mist);max-width:80ch}
+
+/* ---------- feature mosaic (with the wiper reveal) ---------- */
+#gc .mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+#gc .feat{position:relative;grid-column:span 4;border-radius:var(--r-lg);overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+#gc .feat.wide{grid-column:span 8}
+#gc .feat.half{grid-column:span 6}
+#gc .feat.full{grid-column:span 12;min-height:clamp(360px,42vw,560px)}
+#gc .feat.full .ph img{object-position:50% 40%}
+#gc .feat .ph{position:absolute;inset:0;z-index:-2}
+#gc .feat .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+#gc .feat:hover .ph img{transform:scale(1.02)}
+#gc .feat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.92) 78%)}
+#gc .frost{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 120%,rgba(205,215,235,.0) 30%,rgba(205,215,235,.55) 85%),repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.22) 0 1px,transparent 1px 5px),rgba(190,200,225,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask:conic-gradient(from -90deg at 50% 108%,transparent var(--wipe),#000 calc(var(--wipe) + 2deg));mask:conic-gradient(from -90deg at 50% 108%,transparent var(--wipe),#000 calc(var(--wipe) + 2deg));transition:--wipe 1.5s cubic-bezier(.6,0,.2,1)}
+#gc .feat.in .frost{--wipe:182deg}
+#gc .blade{position:absolute;left:50%;bottom:-8%;z-index:1;width:4px;height:120%;background:linear-gradient(#0b0b0c,#1d1d22);border-radius:3px;transform-origin:50% 100%;transform:translateX(-50%) rotate(-90deg);opacity:0;pointer-events:none}
+#gc .feat.in .blade{animation:gcBlade 1.5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes gcBlade{0%{opacity:1;transform:translateX(-50%) rotate(-90deg)}88%{opacity:1}100%{opacity:0;transform:translateX(-50%) rotate(90deg)}}
+#gc .feat .tx{padding:26px 28px}
+#gc .feat .num{display:inline-block;font:500 11px/1 var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(74,68,243,.85);padding:7px 10px 6px;border-radius:999px}
+#gc .feat h3{margin-top:10px}
+#gc .feat p{margin:10px 0 0;color:var(--body);font-size:15px;line-height:1.5;max-width:46ch}
+@media (max-width:980px){#gc .feat,#gc .feat.wide,#gc .feat.half,#gc .feat.full{grid-column:span 12;min-height:320px}#gc .feat.full{min-height:380px}#gc .feat.full .ph img{object-position:78% 40%}}
+
+/* ---------- offer ---------- */
+#gc .offer{position:relative;border-radius:32px;overflow:hidden;padding:clamp(28px,5vw,64px);background:radial-gradient(70% 90% at 100% 0%,#5a54ff 0%,rgba(74,68,243,.0) 60%),linear-gradient(135deg,#2c19b4,#4a44f3 55%,#3a24d6);box-shadow:0 50px 140px -50px rgba(74,68,243,.9)}
+#gc .offer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.06) 79px 80px);pointer-events:none}
+#gc .offer h2{max-width:20ch}
+#gc .offer .lead{color:rgba(255,255,255,.88)}
+#gc .flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px}
+#gc .flow::before{content:"";position:absolute;left:4%;right:4%;top:31px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 14px,transparent 14px 26px);animation:gcRoad 1s linear infinite}
+@keyframes gcRoad{to{background-position:26px 0}}
+#gc .step{position:relative;text-align:left}
+#gc .step i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0b0a14;border:1px solid rgba(255,255,255,.3);font:900 18px var(--f-display);font-style:normal;margin-bottom:16px;position:relative}
+#gc .step b{display:block;font:900 15px/1.2 var(--f-display);text-transform:uppercase}
+#gc .step span{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.82)}
+#gc .gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+#gc .gain{border-radius:var(--r-md);padding:22px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16)}
+#gc .gain b{display:block;font:900 15px/1.25 var(--f-display);text-transform:uppercase}
+#gc .gain span{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (max-width:900px){#gc .flow{grid-template-columns:1fr 1fr}#gc .flow::before{display:none}#gc .gains{grid-template-columns:1fr}}
+@media (max-width:480px){#gc .flow{grid-template-columns:1fr}}
+
+/* ---------- platforms: road signs ---------- */
+#gc .signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#gc .sign{position:relative;border-radius:var(--r-lg);padding:28px;background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .3s;overflow:hidden}
+#gc .sign:hover{border-color:rgba(117,134,249,.55)}
+#gc .sign.best{grid-column:span 2;background:linear-gradient(120deg,#16142a,#151418 60%);border-color:rgba(117,134,249,.6)}
+#gc .sign-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#gc .plate{display:inline-flex;align-items:center;gap:12px;font:500 12px/1 var(--f-display);text-transform:uppercase;letter-spacing:.18em;color:var(--mist)}
+#gc .plate svg{box-sizing:border-box;width:40px;height:40px;padding:12px;border-radius:12px;background:rgba(117,134,249,.14);border:1px solid rgba(117,134,249,.3);flex:none}
+#gc .plate .pl{position:relative;top:.12em}
+#gc .sign.best .plate svg{background:var(--violet);border-color:var(--violet);box-shadow:0 8px 24px -8px rgba(74,68,243,.9)}
+#gc .verdict{font:500 12px/1 var(--f-body);padding:8px 12px;border-radius:999px;white-space:nowrap;border:1px solid}
+#gc .v-yes{color:#9ff0b4;border-color:rgba(159,240,180,.45);background:rgba(60,170,95,.12)}
+#gc .v-ok{color:#ffd88f;border-color:rgba(255,216,143,.45);background:rgba(200,150,40,.12)}
+#gc .v-no{color:#ff9c9c;border-color:rgba(255,156,156,.45);background:rgba(200,60,60,.12)}
+#gc .sign h3{margin-bottom:14px}
+#gc .sign .what{margin:-4px 0 20px;font-size:14.5px;line-height:1.5;color:var(--mist);max-width:60ch}
+#gc .ok{text-transform:none;letter-spacing:0}
+#gc .step span .nw{display:inline;margin:0;font-size:inherit;color:inherit}
+#gc .step b .okko-mark{height:1em;width:2.806em;vertical-align:-.12em}
+#gc .xi{display:inline-block;width:.56em;height:.56em;vertical-align:.02em;margin:0 .08em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+#gc .pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#gc .pc div small{display:block;font:500 11px var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:8px}
+#gc .pc div p{margin:0;font-size:14.5px;line-height:1.5;color:var(--body)}
+#gc .sign:not(.best) .pc{grid-template-columns:1fr}
+@media (max-width:900px){#gc .signs{grid-template-columns:1fr}#gc .sign.best{grid-column:auto}#gc .pc{grid-template-columns:1fr}}
+
+/* ---------- engine ---------- */
+#gc .eng{display:grid;grid-template-columns:5fr 7fr;gap:16px}
+#gc .card{min-width:0;overflow-wrap:break-word;border-radius:var(--r-lg);padding:28px;background:var(--card);border:1px solid var(--line)}
+#gc .spec{display:grid;gap:0}
+#gc .spec div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+#gc .spec div:first-child{border-top:0;padding-top:0}
+#gc .spec dt,#gc .spec .k{color:var(--mist)}
+#gc .meter{margin-top:20px}
+#gc .meter .row{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:13px;color:var(--mist);margin-bottom:8px}
+#gc .meter .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+#gc .meter .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--violet),var(--violet-soft));transition:width 1.6s var(--ease)}
+#gc .in .meter .bar i{width:var(--w)}
+#gc .ups{display:grid;gap:10px;margin-top:6px}
+#gc .up{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+#gc .up:first-child{border-top:0}
+#gc .up i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(117,134,249,.14);font:900 13px var(--f-display);font-style:normal;color:var(--violet-soft)}
+#gc .up b{display:block;font-size:15.5px;font-weight:500}
+#gc .up span{display:block;margin-top:4px;font-size:14px;color:var(--mist);line-height:1.45}
+#gc .up em{font-style:normal;font-size:12px;color:var(--mist);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+#gc .honest{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#gc .honest .card h3{font-size:15px}
+#gc .honest .card p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+@media (max-width:980px){#gc .eng,#gc .honest{grid-template-columns:minmax(0,1fr)}#gc .spec div{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- what we can change ---------- */
+#gc .chips{display:flex;flex-wrap:wrap;gap:10px}
+#gc .chip{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(21,20,24,.8);font-size:15px;transition:border-color .3s,transform .3s var(--ease),background .3s}
+#gc .chip:hover{border-color:var(--violet-soft);transform:translateY(-3px);background:#1a1830}
+#gc .chip i{width:8px;height:8px;border-radius:50%;background:var(--violet-soft);font-style:normal}
+#gc .stock{margin-top:22px;display:flex;gap:18px;align-items:flex-start;border-radius:var(--r-lg);padding:22px 24px;background:rgba(255,196,107,.06);border:1px solid rgba(255,196,107,.3)}
+#gc .stock b{font:900 13px/1.3 var(--f-display);text-transform:uppercase;color:var(--amber);white-space:nowrap}
+#gc .stock p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+@media (max-width:640px){#gc .stock{flex-direction:column;gap:8px}}
+
+/* ---------- evidence board (series mechanics) ---------- */
+#gc .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;padding-top:12px}
+#gc .ev{position:relative;border-radius:6px;padding:22px 22px 24px;background:#efeee9;color:#121214;transform:rotate(var(--r,0deg));transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+#gc .ev:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 34px 60px -20px rgba(74,68,243,.55);z-index:2}
+#gc .ev::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,232,150,.7);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+#gc .ev .no{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:#6a6870}
+#gc .ev .no s{text-decoration:none;color:#c22a2a;border:1.5px solid #c22a2a;border-radius:4px;padding:3px 6px;transform:rotate(-4deg);font-weight:900}
+#gc .ev h3{margin-top:14px;color:#0c0c0e;font-size:17px}
+#gc .ev p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:#2f2e33}
+#gc .ev .why{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.22);font-size:13px;color:#55535b}
+#gc .ev .why b{color:#2b1fd0;font-weight:500}
+@media (max-width:980px){#gc .board{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){#gc .board{grid-template-columns:1fr}}
+
+/* ---------- timeline: the road to the premiere ---------- */
+#gc .road{position:relative;margin-top:10px}
+#gc .road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:64px;transform:translateX(-50%);border-radius:32px;background:linear-gradient(180deg,#121116,#0c0b10);border:1px solid var(--line)}
+#gc .road::after{content:"";position:absolute;left:50%;top:18px;bottom:18px;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 22px,transparent 22px 40px)}
+#gc .car{position:absolute;left:50%;top:0;z-index:3;width:34px;height:58px;transform:translate(-50%,var(--cy,0px));transition:transform .15s linear}
+#gc .car svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(255,214,140,.55))}
+#gc .stage{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;gap:0 36px;align-items:center;padding:26px 0}
+#gc .stage .km{grid-column:2;justify-self:center;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#000;border:2px solid rgba(255,255,255,.35);font:900 12px var(--f-display);transition:background .4s,border-color .4s}
+#gc .stage.pass .km{background:var(--violet);border-color:#fff}
+#gc .stage .txt{grid-column:3}
+#gc .stage:nth-child(even) .txt{grid-column:1;grid-row:1;text-align:right}
+#gc .stage:nth-child(even) .txt .wk{margin-left:auto}
+#gc .stage .wk{display:inline-block;font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--violet-soft);margin-bottom:8px}
+#gc .stage h3{font-size:clamp(16px,1.6vw,20px)}
+#gc .stage p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+#gc .stage.fin .km{width:58px;height:58px;background:#fff;color:#000}
+#gc .stela{font-size:clamp(13px,1.2vw,15px);color:var(--mist);margin-top:22px}
+@media (max-width:760px){
+  #gc .road::before{left:24px;width:44px}#gc .road::after{left:24px}#gc .car{left:24px;width:26px;height:44px}
+  #gc .stage{grid-template-columns:48px 1fr;gap:0 18px}#gc .stage .km{grid-column:1}#gc .stage .txt,#gc .stage:nth-child(even) .txt{grid-column:2;grid-row:1;text-align:left}#gc .stage:nth-child(even) .txt .wk{margin-left:0}}
+
+/* ---------- final ---------- */
+#gc .final{text-align:center;padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
+#gc .final .lockup{display:inline-flex;align-items:center;gap:16px;margin-bottom:28px}
+#gc .final .lockup .logo-goggy{height:22px}#gc .final .lockup .logo-okko{height:27px}#gc .final .lockup .xm{width:12px;height:12px}
+#gc .final h2{margin:0 auto;max-width:16ch;font-size:clamp(32px,5.4vw,76px)}
+#gc .final .lead{margin:22px auto 0}
+#gc .final .btns{justify-content:center}
+
+/* ---------- HUD: the page is the road ---------- */
+#gc .hud{position:fixed;right:18px;bottom:18px;z-index:25;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;background:rgba(10,10,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s var(--ease);pointer-events:none}
+#gc .hud.on{opacity:1;transform:none}
+#gc .hud b{font:900 20px/1 var(--f-display)}
+#gc .hud small{display:block;font-size:11px;color:var(--mist);margin-top:3px}
+#gc .hud .clock{font:700 18px/1 "Courier New",monospace;color:var(--amber)}
+#gc .hud .sep{width:1px;height:28px;background:var(--line)}
+@media (max-width:760px){#gc .hud.on{opacity:0;transform:translateY(12px)}#gc .hud.on.moving{opacity:1;transform:none}}
+@media (max-width:560px){#gc .hud{right:10px;bottom:10px;padding:8px 12px;gap:10px}#gc .hud b{font-size:16px}#gc .hud .clock{font-size:15px}}
+
+@media (prefers-reduced-motion:reduce){
+  #gc *,#gc *::before,#gc *::after{animation:none!important;transition:none!important}
+  #gc .rv,#gc .hero .lead,#gc .hero .btns,#gc .hero .tag,#gc .hero .gauges,#gc .hp-t .ln > span,#gc .hp-pre,#gc .hp-tag,#gc .hp-bot{opacity:1!important;transform:none!important}#gc .hero .hx-road,#gc .hero .hx-fl,#gc .hero .hx-streak{animation:none!important}
+  #gc .frost,#gc .blade{display:none}}
+
+/* ---------- game overlay ---------- */
+html.gc-lock,html.gc-lock body{overflow:hidden!important}
+#gc .gm{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:10px;padding:14px clamp(10px,2vw,28px) clamp(10px,2vw,28px);background:rgba(4,3,12,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .45s var(--ease)}
+#gc .gm.on{opacity:1}
+#gc .gm[hidden]{display:none}
+#gc .gm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+#gc .gm-t{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+#gc .gm-t i{width:8px;height:8px;border-radius:50%;background:#ff4a3d;box-shadow:0 0 12px #ff4a3d;animation:gcPulse 1.6s ease-in-out infinite}
+@keyframes gcPulse{50%{opacity:.35}}
+#gc .gm-x{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:500 14px var(--f-body);cursor:pointer;transition:background .25s,border-color .25s}
+#gc .gm-x:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+#gc .gm-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#gc .gm-in{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(117,134,249,.35),0 40px 120px -30px rgba(74,68,243,.7);transform:scale(.97);transition:transform .5s var(--ease)}
+#gc .gm.on .gm-in{transform:none}
+#gc .gm-in iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px),(max-height:500px){#gc .gm{padding:6px 6px 6px;gap:6px}#gc .gm-bar{min-height:36px}#gc .gm-t{display:none}#gc .gm-bar{justify-content:flex-end}#gc .gm-x{height:36px;font-size:13px}#gc .gm-in{border-radius:12px}}
+
+/* ---------- footer: one left edge, one lockup, quiet text ---------- */
+#gc footer{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--mist)}
+#gc .f-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+#gc .f-lock{display:flex;align-items:center;gap:14px}
+#gc .f-lock .logo-goggy{height:20px;width:109px}
+#gc .f-lock .logo-okko{height:24px;width:67px}
+#gc .f-lock .xm{width:10px;height:10px}
+#gc .f-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+#gc .f-links a{font-size:14px;line-height:1.3;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;transition:border-color .25s}
+#gc .f-links a:hover{border-color:#fff}
+#gc .f-mid{display:flex;justify-content:space-between;gap:12px 32px;padding-top:24px;font-size:14px;line-height:1.5;color:var(--body)}
+#gc .f-mid p,#gc .f-src{margin:0}
+#gc .f-mid p:last-child{color:var(--mist)}
+#gc .f-src{margin-top:16px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.38)}
+#gc .f-src span{color:rgba(255,255,255,.55)}
+#gc .f-src a{color:rgba(255,255,255,.55);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+#gc .f-src .xi{margin:0 .32em}
+#gc .f-src a:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+@media (max-width:760px){#gc .f-top,#gc .f-mid{flex-direction:column;align-items:flex-start}#gc .f-top{gap:20px}}
+/* ---------- data & law ---------- */
+#gc .dpath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:d}
+#gc .dstep{position:relative;display:flex;flex-direction:column}
+#gc .dstep .dl{font:500 11px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:var(--violet-soft)}
+#gc .dstep h3{margin-top:12px}
+#gc .dstep p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+#gc .dkeep{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#gc .dkeep b{width:100%;font:500 11px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-bottom:2px}
+#gc .dkeep span{font-size:13px;line-height:1.3;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+#gc .dstep:not(:last-child)::after{content:"";position:absolute;top:50%;right:-13px;width:10px;height:10px;border-top:1.5px solid var(--violet-soft);border-right:1.5px solid var(--violet-soft);transform:translateY(-50%) rotate(45deg);opacity:.7}
+#gc .dgrid{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#gc .dlist{list-style:none;padding:0;margin:14px 0 0}
+#gc .dlist li{position:relative;padding:11px 0 11px 30px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--body)}
+#gc .dlist li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:1.5px solid var(--violet-soft);border-bottom:1.5px solid var(--violet-soft);transform:rotate(-45deg)}
+#gc .dwho{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+#gc .dwho > div{padding:24px 28px}
+#gc .dwho > div + div{border-left:1px solid var(--line)}
+#gc .dwho b{font:900 14px var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+#gc .dwho p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+@media (max-width:980px){#gc .dpath,#gc .dgrid,#gc .dwho{grid-template-columns:1fr}#gc .dstep:not(:last-child)::after{display:none}#gc .dwho > div + div{border-left:0;border-top:1px solid var(--line)}}
+
+/* ---------- phone fixes: the start button fits its screen, the header gets a backdrop ---------- */
+@media (max-width:640px){
+  #gc .screen-in{aspect-ratio:4/3}
+  #gc .boot-in{gap:10px;padding:0 16px}
+  #gc .key{width:68px;height:68px}
+  #gc .key::before{inset:-6px}
+  #gc .key svg{width:26px;height:26px}
+  #gc .boot-t{font-size:15px}
+  #gc .boot-s{font-size:12.5px}
+  #gc .top::before{content:"";position:absolute;left:0;right:0;top:-14px;height:100px;background:linear-gradient(180deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.7) 55%,rgba(0,0,0,0) 100%);pointer-events:none;opacity:var(--topbg,0);transition:opacity .3s}
+  #gc .top.scrolled::before{opacity:1}
+  #gc .hp-bill{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;letter-spacing:.14em}
+  #gc .hp-bill .d,#gc .hp-bill .lg,#gc .hp-bill br{display:none}
+  #gc .hp-bill > span:last-child{flex-basis:100%;margin-top:4px}
+  #gc .verdict{white-space:normal;line-height:1.3;max-width:100%}
+}
+@media (max-width:360px){
+  #gc .brand{gap:8px;padding:9px 11px}
+  #gc .brand .logo-goggy{height:12px;width:66px}
+  #gc .brand .logo-okko{height:15px;width:42px}
+  #gc .play-link{padding:10px 12px;font-size:12px}
+  #gc .top .wrap{gap:8px}
+}
+
+@media (max-width:360px){#gc .card{padding:22px 18px}}
+</style></head><body><div id="gc">
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="gc-goggy" viewBox="0 0 339 62"><path d="M339 57.7678C338.745 58.6127 338.465 59.4495 337.855 60.1429C336.809 61.3305 335.499 62 333.867 62C299.257 62 264.647 62 230.044 62C227.235 62 224.92 59.7683 224.92 57.0585C224.92 39.6915 224.92 22.3245 224.92 4.95745C224.92 2.6461 226.617 0.613704 228.973 0.103612C229.089 0.0797018 229.188 0.0318807 229.303 0C264.408 0 299.512 0 334.625 0C334.634 0.00797018 334.65 0.0239105 334.658 0.0318807C336.998 0.541972 338.44 1.92878 338.967 4.19231C338.967 4.20028 338.992 4.21622 339 4.22419V57.7678ZM310.058 44.8801C313.254 44.8801 316.443 44.8801 319.631 44.8721C321.023 44.8721 322.309 44.4816 323.437 43.7085C324.78 42.7919 325.884 41.6282 326.799 40.3131C327.606 39.1415 328.026 37.8743 328.01 36.4396C327.969 32.6219 328.01 28.7962 327.985 24.9785C327.985 24.4047 327.886 23.8069 327.713 23.249C326.617 19.7581 322.712 17.0482 318.791 17.0402C313.238 17.0323 307.685 17.0163 302.141 17.0562C301.004 17.0641 299.842 17.1917 298.73 17.4308C294.371 18.3633 292.056 21.2166 292.056 25.5205C292.056 29.1629 292.048 32.8052 292.065 36.4476C292.065 36.886 292.139 37.3243 292.238 37.7547C292.773 40.0103 294.157 41.7398 295.945 43.1904C297.288 44.2903 298.878 44.8721 300.658 44.8721C303.788 44.896 306.919 44.8801 310.058 44.8801ZM284.897 23.2171C284.881 21.5912 284.304 20.2761 283.118 19.2161C281.338 17.6221 279.171 17.0482 276.823 17.0482C270.809 17.0482 264.811 17.0881 258.797 17.1199C256.993 17.1279 255.296 17.5742 253.697 18.3872C250.484 20.0211 248.804 22.5317 248.845 26.1023C248.886 29.4657 248.845 32.8292 248.861 36.1846C248.861 36.607 248.927 37.0294 249.018 37.4439C249.488 39.4285 250.699 40.9826 252.149 42.4093C253.78 44.0113 255.741 44.7844 258.064 44.7844C264.77 44.7765 271.476 44.7844 278.183 44.7685C278.751 44.7685 279.377 44.6489 279.896 44.4258C281.808 43.5969 283.282 42.2579 284.37 40.5523C284.724 39.9943 284.864 39.3009 285.136 38.5677H284.304C276.733 38.5677 269.161 38.5677 261.59 38.5677C261.03 38.5677 260.47 38.5438 259.909 38.4959C258.163 38.3445 256.919 37.1171 256.902 35.4753C256.878 32.4227 256.878 29.3701 256.902 26.3175C256.911 24.851 257.792 23.7989 259.267 23.4403C259.753 23.3207 260.272 23.249 260.766 23.249C268.593 23.241 276.42 23.241 284.238 23.241L284.897 23.2171ZM240.705 9.93084C240.705 7.30068 238.44 5.11685 235.696 5.10888C233.052 5.10091 230.72 7.3485 230.72 9.92287C230.72 12.5132 233.052 14.7687 235.737 14.7528C238.407 14.7369 240.705 12.5132 240.705 9.93084Z"></path><path d="M38.5876 23.3446C36.981 23.3446 35.4487 23.3367 33.908 23.3446C25.966 23.4004 18.024 23.4642 10.082 23.52C8.70614 23.528 7.98115 24.1417 7.93172 25.4727C7.87405 27.2261 7.89052 28.9875 7.89876 30.733C7.89876 32.6458 7.89052 34.5667 7.94819 36.4875C7.98939 37.8025 8.77205 38.4959 10.1314 38.4959C16.3104 38.5039 22.4893 38.5039 28.6683 38.4959C29.9123 38.4959 30.662 38.0177 30.7444 37.1091C30.8268 36.2005 30.7609 35.284 30.7609 34.3036C30.5467 34.3036 30.3654 34.3036 30.1924 34.3036C28.9072 34.3036 27.6137 34.2957 26.3203 34.3036C25.9495 34.3036 25.7683 34.2239 25.7765 33.8095C25.793 31.9524 25.793 30.1034 25.7765 28.2463C25.7765 27.8717 25.9331 27.7522 26.2956 27.7522C30.2995 27.7522 34.3117 27.7601 38.3074 27.7522C38.637 27.7522 38.7688 27.8717 38.7606 28.1825C38.7359 31.7851 38.7606 35.3956 38.6782 39.006C38.6535 39.8509 38.3734 40.7196 38.0356 41.5087C37.22 43.4295 35.5805 44.362 33.5208 44.6569C32.9359 44.7366 32.3345 44.7605 31.7495 44.7605C23.5686 44.7685 15.3877 44.7765 7.20672 44.7525C6.30047 44.7525 5.36951 44.633 4.49622 44.4098C2.0164 43.7563 0.673506 42.0746 0.220383 39.7074C0.0803264 38.9662 0.0144176 38.209 0.0144176 37.4598C-0.00205965 33.0762 -0.0102983 28.7006 0.0226562 24.325C0.0308948 23.4323 0.129758 22.5157 0.360439 21.655C1.01129 19.2002 2.70844 17.7815 5.26241 17.3272C6.02036 17.1917 6.81127 17.1279 7.58569 17.1279C15.2723 17.112 22.9672 17.1917 30.6538 17.0801C33.9492 17.0323 36.1407 18.4988 37.8461 20.9855C38.3074 21.6629 38.604 22.4121 38.5876 23.3367V23.3446Z"></path><path d="M118.074 34.3036C117.835 34.3036 117.653 34.3036 117.48 34.3036C116.179 34.3036 114.861 34.2957 113.559 34.3036C113.229 34.3036 113.065 34.216 113.073 33.8573C113.081 31.9843 113.081 30.1193 113.073 28.2463C113.073 27.8717 113.238 27.7601 113.592 27.7601C117.596 27.7601 121.608 27.7681 125.612 27.7601C125.95 27.7601 126.065 27.8956 126.057 28.1985C126.032 31.801 126.057 35.4115 125.974 39.022C125.95 39.8668 125.661 40.7356 125.332 41.5246C124.516 43.4215 122.901 44.354 120.858 44.6569C120.29 44.7366 119.705 44.7605 119.136 44.7685C110.922 44.7765 102.7 44.7844 94.4865 44.7605C93.5967 44.7605 92.6822 44.6489 91.8336 44.4258C89.3456 43.7802 87.978 42.0985 87.5249 39.7074C87.3848 38.9742 87.3189 38.209 87.3189 37.4598C87.3024 33.0762 87.2942 28.7006 87.3271 24.325C87.3354 23.4323 87.4342 22.5157 87.6649 21.655C88.3075 19.2002 90.0129 17.7815 92.5751 17.3272C93.3331 17.1917 94.124 17.1279 94.8984 17.1279C102.585 17.112 110.28 17.1917 117.966 17.0801C121.262 17.0323 123.453 18.5067 125.159 20.9934C125.62 21.6709 125.909 22.4201 125.9 23.3128C125.678 23.3128 125.48 23.3128 125.282 23.3128C115.965 23.3765 106.647 23.4483 97.3288 23.512C96.0189 23.52 95.3351 24.1496 95.228 25.4249C95.228 25.4567 95.2197 25.4886 95.2197 25.5205C95.2197 29.1788 95.2032 32.8371 95.2527 36.4875C95.2691 37.7786 96.0683 38.48 97.3947 38.488C103.607 38.4959 109.827 38.4959 116.03 38.488C117.497 38.488 118.082 37.8743 118.082 36.4636C118.074 35.7542 118.074 35.0608 118.074 34.3036Z"></path><path d="M170.99 23.3446C168.996 23.3446 167.159 23.3367 165.306 23.3446C157.668 23.3925 150.031 23.4483 142.394 23.504C141.018 23.512 140.277 24.1337 140.252 25.4647C140.202 28.8441 140.219 32.2234 140.211 35.6028C140.211 35.8977 140.227 36.1926 140.252 36.4875C140.351 37.7707 141.084 38.48 142.41 38.48C148.622 38.488 154.834 38.488 161.046 38.48C162.513 38.48 163.089 37.8663 163.098 36.4476C163.098 35.7462 163.098 35.0449 163.098 34.2877C162.356 34.2877 161.664 34.2877 160.972 34.2877C160.173 34.2877 159.374 34.2877 158.583 34.2877C158.294 34.2877 158.097 34.2399 158.097 33.8892C158.105 31.9843 158.105 30.0874 158.097 28.1825C158.097 27.7282 158.41 27.7522 158.723 27.7522C161.639 27.7522 164.564 27.7522 167.481 27.7522C168.502 27.7522 169.515 27.7601 170.537 27.7442C170.916 27.7362 171.089 27.8319 171.089 28.2304C171.056 31.793 171.171 35.3557 170.998 38.9024C170.817 42.489 168.725 44.6967 164.778 44.7286C156.227 44.8004 147.667 44.7605 139.107 44.7286C138.225 44.7286 137.319 44.5373 136.47 44.2823C134.188 43.5809 132.994 41.9311 132.557 39.7393C132.417 39.0539 132.351 38.3445 132.343 37.6431C132.326 33.1639 132.318 28.6847 132.351 24.2054C132.359 23.3128 132.491 22.4042 132.722 21.5434C133.364 19.1364 135.07 17.7815 137.55 17.3192C138.308 17.1757 139.099 17.112 139.873 17.112C147.766 17.096 155.658 17.104 163.551 17.104C166.615 17.104 169.672 19.1842 170.694 21.9977C170.834 22.3882 170.883 22.8186 171.007 23.3367L170.99 23.3446Z"></path><path d="M63.0315 44.8801C59.8926 44.8801 56.7537 44.896 53.6148 44.8721C51.8435 44.8641 50.2452 44.2743 48.894 43.1744C47.1063 41.7159 45.7387 39.9704 45.2031 37.7228C45.1043 37.3164 45.0384 36.878 45.0384 36.4636C45.0301 32.7415 44.9972 29.0194 45.0384 25.2973C45.0631 23.0019 45.7716 20.9376 47.6335 19.3755C49.0341 18.2039 50.7148 17.6141 52.5108 17.3272C53.3594 17.1917 54.2244 17.1279 55.0895 17.1279C60.6505 17.112 66.2198 17.1199 71.7891 17.1199C75.3976 17.1199 79.0473 19.4871 80.3737 22.7389C80.6621 23.4562 80.8516 24.2532 80.8598 25.0184C80.9093 28.9636 80.8845 32.9168 80.8845 36.878C80.8845 38.1931 80.4067 39.3727 79.6076 40.3849C78.8084 41.3891 77.9186 42.3535 76.963 43.2223C75.7601 44.3062 74.2525 44.8322 72.6047 44.8561C69.4164 44.904 66.2198 44.8801 63.0315 44.8801ZM63.2869 23.3048C63.2869 23.3048 63.2869 23.2968 63.2869 23.2889C61.046 23.2889 58.8051 23.2968 56.5642 23.2889C55.6415 23.2889 54.7846 23.4961 53.9855 23.9265C52.9969 24.4605 52.4778 25.2973 52.4696 26.3733C52.4449 29.4817 52.4449 32.606 52.4696 35.7144C52.4778 37.1649 53.2605 38.0735 54.727 38.3923C55.279 38.5119 55.8639 38.5597 56.4406 38.5597C60.634 38.5677 64.8193 38.5677 69.0127 38.5597C69.5894 38.5597 70.1661 38.5278 70.7346 38.48C72.4482 38.3206 73.511 37.2765 73.5275 35.6028C73.5604 32.5103 73.5522 29.4099 73.5275 26.3016C73.5192 24.7872 72.7283 23.8069 71.303 23.4483C70.957 23.3606 70.6028 23.3048 70.2485 23.3048C67.9335 23.2968 65.6102 23.3048 63.2869 23.3048Z"></path><path d="M219.194 17.1917C217.975 18.4988 216.789 19.774 215.594 21.0492C211.285 25.664 206.976 30.2787 202.651 34.8775C202.396 35.1485 202.289 35.4195 202.289 35.7941C202.305 38.6314 202.297 41.4688 202.297 44.3062C202.297 44.4816 202.297 44.6569 202.297 44.8721H194.454V44.37C194.454 41.5326 194.445 38.6952 194.462 35.8578C194.462 35.4354 194.347 35.1246 194.05 34.8137C188.687 29.1071 183.332 23.3925 177.985 17.6779C177.845 17.5264 177.705 17.367 177.482 17.1279H178.084C181.239 17.1279 184.394 17.1359 187.55 17.1199C187.912 17.1199 188.143 17.2235 188.365 17.4866C191.578 21.105 194.8 24.7235 198.013 28.3499C198.12 28.4695 198.235 28.597 198.359 28.7325C200.303 26.5566 202.214 24.4047 204.126 22.2527C205.576 20.6268 207.026 18.9929 208.484 17.375C208.591 17.2554 208.789 17.1518 208.945 17.1518C212.323 17.1438 215.701 17.1518 219.079 17.1518C219.087 17.1359 219.104 17.1438 219.194 17.1917Z"></path><path d="M310.008 38.48C307.496 38.48 304.991 38.5039 302.478 38.472C300.674 38.4481 299.529 37.3562 299.504 35.5948C299.463 32.5343 299.471 29.4657 299.504 26.4052C299.512 25.2176 300.122 24.317 301.259 23.7989C302.033 23.4483 302.833 23.2251 303.698 23.2251C308.113 23.2331 312.521 23.2171 316.929 23.249C317.604 23.249 318.313 23.4164 318.947 23.6395C319.952 23.9902 320.529 24.7952 320.546 25.7835C320.611 29.123 320.603 32.4705 320.57 35.81C320.554 37.4917 319.211 38.4402 317.646 38.472C315.092 38.5119 312.546 38.472 310.008 38.48Z"></path></symbol><symbol id="gc-okko" viewBox="0 0 87 31"><path d="M11.94 7.045C5.36 7.045 0 12.336 0 18.935s5.36 11.862 11.94 11.862 11.969-5.292 11.969-11.861-5.36-11.89-11.97-11.89m0 18.787c-3.663 0-6.67-3.24-6.67-6.896 0-3.657 3.007-6.927 6.67-6.927s6.699 3.24 6.699 6.927-3.008 6.896-6.7 6.896M5.091 5.262c1.43 0 2.62-1.19 2.62-2.646A2.62 2.62 0 0 0 5.092 0c-1.429 0-2.65 1.189-2.65 2.616s1.191 2.646 2.65 2.646M18.788 5.262c1.429 0 2.62-1.19 2.62-2.646A2.62 2.62 0 0 0 18.787 0c-1.43 0-2.65 1.189-2.65 2.616s1.19 2.646 2.65 2.646M11.94 5.262c1.429 0 2.62-1.19 2.62-2.646A2.62 2.62 0 0 0 11.94 0c-1.43 0-2.65 1.189-2.65 2.616s1.19 2.646 2.65 2.646M64.7 7.461h-5.807l-6.878 9.542V.386h-5.27V30.38h5.27v-9.542l7.414 9.542h6.223l-9.14-11.593zM44.274 7.461h-5.806l-6.878 9.542V.386h-5.27V30.38h5.27v-9.542l7.414 9.542h6.223l-9.14-11.593z"></path><path d="M75.03 7.045c-6.58 0-11.939 5.291-11.939 11.89s5.36 11.862 11.94 11.862S87 25.505 87 18.936s-5.36-11.89-11.97-11.89m-.029 18.787c-3.662 0-6.67-3.24-6.67-6.896 0-3.657 3.008-6.927 6.67-6.927s6.699 3.24 6.699 6.927-3.007 6.896-6.699 6.896"></path></symbol></defs></svg>
+<header class="top"><div class="wrap">
+  <a class="cap brand" href="#top" aria-label="GOGGY’CO × Okko, наверх"><svg class="logo-goggy" viewBox="0 0 339 62" role="img" aria-label="GOGGY’CO"><use href="#gc-goggy"/></svg><svg class="xm" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="logo-okko" viewBox="0 0 87 31" role="img" aria-label="Okko"><use href="#gc-okko"/></svg></a>
+  <nav class="cap pill-nav" aria-label="Разделы"><a href="#play">Игра</a><a href="#offer">Предложение</a><a href="#platforms">Площадки</a><a href="#engine">Движок</a><a href="#data">Данные</a><a href="#ideas">Механики</a><a href="#timeline">Сроки</a><span class="ind" aria-hidden="true"></span></nav>
+  <a class="cap play-link" href="#play"><i aria-hidden="true"></i>Сыграть</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="hx" aria-hidden="true">
+    <div class="hx-box" id="hxBox" style="--bg:url(../../img/okko-game/p-hero2.webp)">
+      <div class="hx-road"></div>
+      <div class="hx-streak b"></div><div class="hx-streak"></div>
+      <div class="hx-fl l"></div><div class="hx-fl r"></div>
+    </div>
+    <canvas id="snow"></canvas>
+    <div class="hx-shade"></div>
+  </div>
+  <div class="hero-ui">
+    <div class="hp-top">
+      <p class="hp-pre">Промо-игра к сериалу «Трасса 2»</p>
+      <h1 class="hp-t"><span class="ln">Дорога</span><span class="ln">до Яркого</span></h1>
+      <p class="hp-tag">Ночь. Метель. До рассвета — один час.</p>
+    </div>
+    <div class="hp-bot">
+      <div class="btns"><a class="btn pri" href="#play">Сыграть в прототип<b>→</b></a><a class="btn" href="#offer">Что предлагаем<b>→</b></a></div>
+      <p class="hp-bill"><span class="nw"><i>4,3 км</i> зимника</span> <span class="d">·</span> <span class="nw"><i>7</i> улик</span> <span class="d">·</span> <span class="nw">рассвет в <i>06:00</i></span> <span class="d">·</span> <span class="nw lg">играть в браузере без установки</span><br><span class="by">GOGGY’CO для <span class="ok">Ökko</span></span></p>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="play"><div class="wrap">
+  <div class="sec-head rv"><h2>Сыграйте <em>сами</em> — это уже работает</h2>
+  <p class="lead">Это не макет и не видео. Перед вами живая игра: физика машины, метель, свет фар, город и сюжет с уликами. Прототип показывает уровень, который можно довести до релиза к премьере.</p></div>
+  <div class="screen rv">
+    <div class="screen-in" id="gameBox">
+      <img src="../../img/okko-game/g-cab.webp" alt="Вид из салона «семёрки»: ночная трасса в метель" loading="lazy">
+      <button class="boot" id="boot" type="button" aria-label="Запустить игру">
+        <span class="boot-in"><span class="key"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="9"/><circle cx="17" cy="24" r="3"/><path d="M26 24h17l-4 4-3-3-3 3-3-3"/></svg></span>
+        <span class="boot-t">Завести двигатель</span><span class="boot-s">Откроется поверх страницы · 20 МБ</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="play-bar rv">
+    <div class="ctl"><span><kbd>W</kbd><kbd>S</kbd>газ и тормоз</span><span><kbd>A</kbd><kbd>D</kbd>руль</span><span><kbd>F</kbd>снять улику</span><span><kbd>V</kbd>вид снаружи</span><span>На телефоне — кнопки или наклон</span></div>
+    <div class="mini-links"><a id="fullLink" href="#" target="_blank" rel="noopener">Открыть в новой вкладке</a></div>
+  </div>
+  <p class="note rv">Всё, что вы видите, собрано на открытых 3D-моделях из бесплатных стоков. Это нормальная практика для прототипа: окружение, машины, город и персонажей мы заменим или доработаем под бриф и визуальный стиль сериала.</p>
+</div></section>
+
+<section id="inside"><div class="wrap">
+  <div class="sec-head rv"><h2>Одна ночь на <em>зимнике</em></h2>
+  <p class="lead">Игрок — водитель, которого вызвали в Яркий: в городе ищут убийцу. Дорога идёт через лес, мост, деревню и промзону. Час до рассвета, метель и усталость работают против него.</p></div>
+  <div class="mosaic">
+    <article class="feat wide rv"><div class="ph"><img src="../../img/okko-game/g-village.webp" alt="Деревня у дороги" loading="lazy"></div><div class="frost"></div><i class="blade"></i>
+      <div class="tx"><span class="num">01 · Сюжет</span><h3>Детектив на зимнике</h3><p>В Яркий вызвали водителя: в городе ищут убийцу. Диспетчер по рации предупреждает о находке впереди — нужно сбросить скорость и снять улику фарами. Семь улик складываются в историю.</p></div></article>
+    <article class="feat rv"><div class="ph"><img src="../../img/okko-game/g-bridge-s.webp" alt="«Семёрка» на мосту ночью" loading="lazy"></div><div class="frost"></div><i class="blade"></i>
+      <div class="tx"><span class="num">02 · Машина</span><h3>Живая «семёрка»</h3><p>Четыре передачи, звук мотора по оборотам, стоп-сигналы и задний ход. Вид из салона и снаружи.</p></div></article>
+    <article class="feat half rv"><div class="ph"><img src="../../img/okko-game/g-cab-rail-s.webp" alt="Ночная трасса из салона" loading="lazy"></div><div class="frost"></div><i class="blade"></i>
+      <div class="tx"><span class="num">03 · Выживание</span><h3>Сон и холод</h3><p>Печка греет, но клонит в сон. В термосе четыре кружки кофе. Уснул или замёрз — смена окончена.</p></div></article>
+    <article class="feat half rv"><div class="ph"><img src="../../img/okko-game/g-wipers.webp" alt="Дворники и снег на лобовом стекле" loading="lazy"></div><div class="frost"></div><i class="blade"></i>
+      <div class="tx"><span class="num">04 · Атмосфера</span><h3>Метель за стеклом</h3><p>Снег налипает по краям лобового стекла, дворники сметают его. Капот и крыша в снегу, следы колёс заметает.</p></div></article>
+    <article class="feat full rv"><div class="ph"><img src="../../img/okko-game/g-town3.webp" alt="Ночная улица Яркого: пятиэтажки, горящие окна, фонари и машины под снегом" loading="lazy"></div><div class="frost"></div><i class="blade"></i>
+      <div class="tx"><span class="num">05 · Город</span><h3>Яркий ночью</h3><p>Заполярный город из пятиэтажек: дворы, фонари, машины под снегом и горящие окна. Финиш — у стелы на въезде.</p></div></article>
+  </div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="offer rv">
+    <h2>Отдельный промо-сайт <span class="nw">с игрой</span> — без чужих правил</h2>
+    <p class="lead">Это отдельная страница только под кампанию «Трассы 2», не связанная с основным сайтом <span class="ok">Ökko</span>. На okko.tv достаточно баннера или ссылки на игру. Игровые каталоги запрещают ссылки наружу и чужую рекламу, а на своём сайте этих ограничений нет: кнопка «Смотреть», промокоды, партнёры и аналитика — как решит <span class="ok">Ökko</span>. Игру потом можно разнести и на другие площадки.</p>
+    <div class="flow">
+      <div class="step"><i>1</i><b>Реклама и соцсети</b><span>Посевы, сторис, баннеры ведут на промо-сайт</span></div>
+      <div class="step"><i>2</i><b>Промо-сайт</b><span>Отдельный домен под кампанию, игра открывается сразу</span></div>
+      <div class="step"><i>3</i><b>Заезд</b><span>Метель, улики, рация — <span class="nw">5–10 минут</span> погружения</span></div>
+      <div class="step"><i>4</i><b>Награда</b><span>Все 7 улик — промокод или подписка</span></div>
+      <div class="step"><i>5</i><b><svg class="okko-mark" viewBox="0 0 87 31" role="img" aria-label="Okko"><use href="#gc-okko"/></svg></b><span>«Смотреть „Трассу 2“» в один клик</span></div>
+    </div>
+    <div class="gains">
+      <div class="gain"><b>Любые кнопки и ссылки</b><span>Переход на сериал, подписка, промокоды, розыгрыши — без модерации каталога.</span></div>
+      <div class="gain"><b>Своя реклама и партнёры</b><span>Логотипы, спецпроекты, билборды внутри игры — что угодно <span class="ok">Ökko</span> и партнёрам.</span></div>
+      <div class="gain"><b>Своя аналитика</b><span>Сколько играли, где бросили, кто дошёл до промокода. Метки рекламных каналов.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="platforms"><div class="wrap">
+  <div class="sec-head rv"><h2>Все площадки <em>и их правила</em></h2>
+  <p class="lead">Одну игру можно выпустить в нескольких местах. Но у каждой площадки свои условия, и для промо подходят не все.</p></div>
+  <div class="signs">
+    <article class="sign best rv" data-tilt>
+      <div class="sign-top"><span class="plate"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg><span class="pl">Свой сайт</span></span><span class="verdict v-yes">Рекомендуем</span></div>
+      <h3>Отдельный промо-сайт с игрой</h3>
+      <div class="pc"><div><small>Что можно</small><p>Полная свобода брендинга: кнопки на сериал, промокоды, реклама партнёров, своя аналитика и метки.</p></div><div><small>Что нужно</small><p>Хостинг с HTTPS и свой домен под кампанию. На своём сайте руль наклоном телефона работает и на Android, и на iPhone. Внутри чужих приложений iPhone может закрыть игре доступ к датчику наклона — тогда остаются экранные кнопки.</p></div><div><small>Что делаем мы</small><p>Собираем сайт и игру, регистрируем домен и выкладываем на хостинг. Основной сайт <span class="ok">Ökko</span> не трогаем: на нём достаточно баннера или ссылки на игру.</p></div></div>
+    </article>
+    <article class="sign rv" data-tilt>
+      <div class="sign-top"><span class="plate"><svg viewBox="0 0 16 16" fill="#fff"><path d="M14.5 2.5 1.8 7.4c-.6.2-.6 1 0 1.2l3.1 1 1.2 3.7c.2.5.8.6 1.2.3l1.8-1.5 3.3 2.4c.4.3 1 .1 1.1-.4L15.4 3.3c.1-.6-.4-1-.9-.8Z"/></svg><span class="pl">Telegram</span></span><span class="verdict v-yes">Второй канал</span></div>
+      <h3>Telegram Mini App</h3><p class="what">Мини-приложение: игра открывается прямо внутри Telegram, без перехода в браузер.</p>
+      <div class="pc"><div><small>Почему подходит</small><p>Прецедент уже есть: игра <span class="ok">Ökko</span> <svg class="xi" viewBox="0 0 10 10" role="img" aria-label="×"><path d="M2 2l6 6M8 2l-6 6"/></svg> Самокат в Telegram от студии FarFor. Игроки делятся ссылкой в чатах.</p></div><div><small>Что нужно</small><p>Бот — аккаунт в Telegram, через который игру запускают кнопкой, — и веб-страница игры. Отдельно проверяем в Telegram на iOS и Android. Риск — замедления Telegram в России.</p></div></div>
+    </article>
+    <article class="sign rv" data-tilt>
+      <div class="sign-top"><span class="plate"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8.7 12.5C3.6 12.5.7 9 .6 3.2h2.6c.1 4.3 2 6.1 3.4 6.4V3.2H9v3.7c1.5-.2 3-1.9 3.5-3.7h2.4c-.4 2.3-2.1 4-3.3 4.7 1.2.6 3.1 2 3.9 4.6h-2.7c-.6-1.8-2-3.2-3.8-3.4v3.4z"/></svg><span class="pl">VK</span></span><span class="verdict v-ok">Нужно согласовать</span></div>
+      <h3>Игры и мини-приложения VK</h3><p class="what">Каталог игр внутри соцсети: игру запускают со страницы VK, не выходя из неё.</p>
+      <div class="pc"><div><small>Ограничения</small><p>Правила каталога запрещают уводить игроков с платформы и регистрацию через сторонние сервисы. Оплата — только голосами, внутренней валютой VK.</p></div><div><small>Что нужно</small><p>Согласовать с VK формат бренд-спецпроекта — рекламной игры бренда, а не обычной игры каталога. Подключение к VK делаем мы: это VK Bridge, набор инструментов VK для входа по профилю, сохранений и кнопки «Поделиться».</p></div></div>
+    </article>
+    <article class="sign rv" data-tilt>
+      <div class="sign-top"><span class="plate"><svg viewBox="0 0 16 16" fill="#fff"><circle cx="8" cy="8" r="7"/><path d="M9 4.5h-1c-1.6 0-2.5.9-2.5 2.3 0 1.2.6 1.9 1.7 2.6L5.4 12h1.5l1.7-2.4H9V12h1.3V4.5z" fill="#2a2766"/></svg><span class="pl">Яндекс</span></span><span class="verdict v-ok">Только «чистая» игра</span></div>
+      <h3>Яндекс Игры</h3><p class="what">Каталог браузерных игр Яндекса: игры показываются в поиске и на главной Яндекс Игр.</p>
+      <div class="pc"><div><small>Ограничения</small><p>Ссылки наружу и реклама сторонних брендов запрещены — кнопку «Смотреть в <span class="ok">Ökko</span>» туда не поставить. Обязательна монетизация — реклама Яндекса или покупки внутри игры, а игра должна быть длиннее 10 минут.</p></div><div><small>Когда имеет смысл</small><p>Если <span class="ok">Ökko</span> хочет отдельную игру «по мотивам» без прямой рекламы. Модерация — 3–5 рабочих дней.</p></div></div>
+    </article>
+    <article class="sign rv" data-tilt>
+      <div class="sign-top"><span class="plate"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="4" width="12" height="9" rx="2"/><path d="M5 8.5h3M6.5 7v3M11 8h.01M10 10h.01"/></svg><span class="pl">CrazyGames · Poki</span></span><span class="verdict v-no">Не для промо</span></div>
+      <h3>Международные каталоги</h3><p class="what">Крупнейшие зарубежные сайты с браузерными играми.</p>
+      <div class="pc"><div><small>Почему нет</small><p>Не та аудитория и строгие ограничения на брендинг. Зато их нормы веса — ориентир для нас и площадка для бесплатных тестов.</p></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="engine"><div class="wrap">
+  <div class="sec-head rv"><h2>Как это <em>устроено</em> и где потолок</h2>
+  <p class="lead">Говорим честно, что умеет технология сейчас и что можно добавить к релизу. Главное ограничение браузерных игр на телефонах — не графика, а вес загрузки и слабые Android.</p></div>
+  <div class="eng">
+    <div class="card rv">
+      <h3>Паспорт игры</h3>
+      <div class="spec" style="margin-top:18px">
+        <div><span class="k">Движок</span><span>three.js — библиотека 3D для браузера. Сейчас работает на WebGL — стандартном способе рисовать 3D в браузере. Готов к WebGPU — его новому, более быстрому поколению, которое с 2026 года есть во всех основных браузерах.</span></div>
+        <div><span class="k">Где работает</span><span>Chrome, Safari, Firefox, Edge на компьютере и телефоне. Без установки и без магазинов приложений.</span></div>
+        <div><span class="k">Управление</span><span>Клавиатура; на телефоне — экранные кнопки или наклон.</span></div>
+        <div><span class="k">Качество</span><span>Уровни графики: телефон получает тот же мир, но с меньшей дальностью, частицами и эффектами.</span></div>
+        <div><span class="k">Сравнение</span><span>Лучшие браузерные гонки сделаны на Unity и часто работают только на компьютере. three.js легче и быстрее стартует на телефоне.</span></div>
+      </div>
+      <div class="meter"><div class="row"><span>Вес загрузки сейчас</span><span>≈ 17–22 МБ</span></div><div class="bar"><i style="--w:100%"></i></div></div>
+      <div class="meter"><div class="row"><span>Цель к релизу: первый экран</span><span>10–15 МБ, остальное в пути</span></div><div class="bar"><i style="--w:62%"></i></div></div>
+    </div>
+    <div class="card rv">
+      <h3>Что даст скачок качества</h3>
+      <div class="ups" style="margin-top:12px">
+        <div class="up"><i>01</i><div><b>Рельеф и блики на материалах</b><span>Снег, металл, кирпич и дерево становятся объёмными и по-разному бликуют в свете фар.</span></div><em>+3–5 МБ</em></div>
+        <div class="up"><i>02</i><div><b>WebGPU</b><span>Больше снега и частиц, мягкое свечение фар и фонарей, объёмный туман. На старых телефонах останется нынешний вид.</span></div><em>без веса</em></div>
+        <div class="up"><i>03</i><div><b>Тени от фар и фонарей</b><span>Деревья и дома отбрасывают тени — сильный эффект ночной сцены.</span></div><em>для ПК</em></div>
+        <div class="up"><i>04</i><div><b>Живые персонажи</b><span>Человек на обочине поворачивает голову, машет, идёт вдоль дороги. Каждое движение — это анимация 3D-модели персонажа. Модель с анимациями создаём под сериал или берём со стоков: так дешевле, но персонаж умеет только те движения, что в него заложены.</span></div><em>1–3 МБ</em></div>
+        <div class="up"><i>05</i><div><b>Звук и озвучка</b><span>Шины по снегу, 3D-звук встречных машин, голос диспетчера.</span></div><em>мало веса</em></div>
+        <div class="up"><i>06</i><div><b>Быстрый старт</b><span>Сейчас игра скачивается целиком, около 20 МБ, и только потом стартует. На мобильном интернете это может занять полминуты, и часть игроков уйдёт, не дождавшись. Разбиваем загрузку: игра стартует за секунды, город догружается в пути.</span></div><em>важнее всего</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="honest">
+    <div class="card rv"><h3>Модели из стоков</h3><p>Машины, дома и деревья сейчас — бесплатные 3D-модели с открытой лицензией, авторы указаны в титрах. Их можно оставить или заменить своими под стиль сериала. Свои 3D-модели делаем через нейросеть, переносим в Blender и при необходимости правим вручную.</p></div>
+    <div class="card rv"><h3>Тесты на телефонах</h3><p>Прототип проверен в эмуляции. До релиза обязательно гоняем на реальных устройствах: дешёвый Android, iPhone, старый ноутбук.</p></div>
+    <div class="card rv"><h3>Что пока упрощено</h3><p>Нет теней в реальном времени и анимированных персонажей, на моделях убраны карты рельефа ради веса. Что из этого нужно игре, решаем вместе после брифа, с учётом веса и сроков.</p></div>
+  </div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <div class="sec-head rv"><h2>Данные игроков <em>по закону</em></h2>
+  <p class="lead">Сделать игру — половина задачи. Вторая — чтобы промо не создало <span class="ok">Ökko</span> юридических рисков. Заранее решаем, что игрок оставляет, где это хранится и как удаляется, а документы готовим вместе с вашими юристами и нашим юристом до запуска.</p></div>
+
+  <div class="dpath">
+    <div class="dstep card rv"><span class="dl">Уровень 1</span><h3>Просто играет</h3><p>Без регистрации. Открыл ссылку — поехал. Прогресс и рекорд хранятся в браузере на его устройстве.</p>
+      <div class="dkeep"><b>Оставляет</b><span>ничего, что указывает на человека</span><span>обезличенную статистику — только после согласия на cookie</span></div></div>
+    <div class="dstep card rv"><span class="dl">Уровень 2</span><h3>Хочет в рейтинг</h3><p>Вход в один клик через аккаунт <span class="ok">Ökko</span> или VK ID — решаем вместе. Перед входом — отдельное согласие, галочка не стоит заранее.</p>
+      <div class="dkeep"><b>Оставляет</b><span>ник</span><span>лучший результат и время</span><span>найденные улики</span></div></div>
+    <div class="dstep card rv"><span class="dl">Уровень 3</span><h3>Забирает приз</h3><p>Промокод или подарок за финиш и места в рейтинге. Рассылки — только по отдельной галочке.</p>
+      <div class="dkeep"><b>Оставляет</b><span>контакт для вручения</span><span>для призов дороже 4000&nbsp;₽ — данные по правилам акции</span></div></div>
+  </div>
+
+  <div class="dgrid">
+    <div class="card rv"><h3>Как храним и удаляем</h3>
+      <div class="ups" style="margin-top:12px">
+        <div class="up"><i>01</i><div><b>Серверы в России</b><span>Игра, рейтинг и данные — на российском хостинге. Прототип сейчас лежит на зарубежном, к запуску всё переезжает.</span></div></div>
+        <div class="up"><i>02</i><div><b>Только российская аналитика</b><span>Яндекс Метрика вместо Google Analytics: передача данных за рубеж требует отдельного уведомления Роскомнадзора.</span></div></div>
+        <div class="up"><i>03</i><div><b>Минимум данных</b><span>Не просим телефон, ФИО и дату рождения, если они не нужны для приза.</span></div></div>
+        <div class="up"><i>04</i><div><b>Удаление</b><span>Кнопка «Удалить мои данные» в профиле. После окончания кампании рейтинг обезличивается или удаляется.</span></div></div>
+      </div>
+    </div>
+    <div class="card rv"><h3>Что готовим до запуска</h3>
+      <ul class="dlist">
+        <li>Политика обработки персональных данных — ссылка в подвале на каждом экране</li>
+        <li>Согласие на обработку — отдельным окном: с 1 сентября 2025 года его нельзя включать в другие документы</li>
+        <li>Баннер о cookie с выбором</li>
+        <li>Правила игры и пользовательское соглашение</li>
+        <li>Правила акции, если есть призы, и налог для призов дороже 4000&nbsp;₽</li>
+        <li>Уведомление Роскомнадзора — до начала сбора данных</li>
+        <li>Возрастная маркировка по рейтингу сериала</li>
+        <li>Маркировка рекламы на баннерах, которые ведут в игру</li>
+        <li>Реквизиты правообладателя и знак © в подвале</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dwho rv">
+    <div><b>Берём на себя</b><p>Схему данных, технику (российский хостинг, формы согласий, баннер, удаление), черновики документов с нашим юристом.</p></div>
+    <div><b>Решаем вместе с юристами <span class="ok">Ökko</span></b><p>Кто оператор данных, финальные тексты документов, уведомление Роскомнадзора, правила акции и призы.</p></div>
+    <div><b>Зачем это заранее</b><p>С 30 мая 2025 года штрафы за нарушения с персональными данными выросли в разы, а для крупных утечек появились оборотные штрафы. Репутация бренда дороже.</p></div>
+  </div>
+</div></section>
+
+<section id="change"><div class="wrap">
+  <div class="sec-head rv"><h2>Меняем <em>всё</em>, что нужно сериалу</h2>
+  <p class="lead">Брифа пока нет, поэтому прототип собран по открытой информации о сериале. Дальше доводим его под задачи <span class="ok">Ökko</span> — вот что можно менять.</p></div>
+  <div class="chips rv">
+    <span class="chip"><i></i>Окружение и локации из сериала</span><span class="chip"><i></i>Город Яркий: дома, улицы, вывески</span><span class="chip"><i></i>Машины героев</span><span class="chip"><i></i>Персонажи и улики</span><span class="chip"><i></i>Погода и время суток</span><span class="chip"><i></i>Длина и маршрут трассы</span><span class="chip"><i></i>Билборды с постером и кадрами</span><span class="chip"><i></i>Радио с саундтреком сериала</span><span class="chip"><i></i>Голоса актёров в рации</span><span class="chip"><i></i>Финальный экран с кнопкой «Смотреть»</span><span class="chip"><i></i>Промокоды и награды</span><span class="chip"><i></i>Таблица лидеров</span>
+  </div>
+  <div class="stock rv"><b>Важно</b><p>Сейчас в игре модели из бесплатных стоков с открытыми лицензиями — их законно использовать и в релизе. Но лучше сначала понять, что именно хочется показать, и уже под это решить: дорабатываем стоковые модели или делаем свои.</p></div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+  <div class="sec-head rv"><h2>Как связать игру <em>с сериалом</em></h2>
+  <p class="lead">Шесть механик, которые превращают заезд в часть истории «Трассы 2». Можно взять одну или собрать комбинацию.</p></div>
+  <div class="board">
+    <article class="ev rv" style="--r:-1.6deg"><div class="no"><span>Улика №1</span><s>Сюжет</s></div><h3>Зимник открывается по сериям</h3><p>С выходом каждой серии открывается новый участок дороги или новая улика. Игра живёт весь сезон, а не один день.</p><div class="why"><b>Зачем:</b> возвращать зрителя к каждой премьере серии.</div></article>
+    <article class="ev rv" style="--r:1.2deg"><div class="no"><span>Улика №2</span><s>Награда</s></div><h3>Семь улик — промокод</h3><p>Собрал все улики — получил промокод на подписку <span class="ok">Ökko</span>. Карточки улик складываются в «дело» с атмосферой сериала, без спойлеров.</p><div class="why"><b>Зачем:</b> прямой мост из игры в подписку.</div></article>
+    <article class="ev rv" style="--r:-.8deg"><div class="no"><span>Улика №3</span><s>Голос</s></div><h3>Рация голосами героев</h3><p>Диспетчер и ночные переговоры озвучены актёрами сериала. Игрок слышит знакомые голоса ещё до премьеры.</p><div class="why"><b>Зачем:</b> эмоциональная связь с героями.</div></article>
+    <article class="ev rv" style="--r:1.8deg"><div class="no"><span>Улика №4</span><s>Финал</s></div><h3>Стела «Яркий» и трейлер</h3><p>На въезде в город заезд заканчивается кадром из сериала или трейлером и кнопкой «Смотреть первую серию».</p><div class="why"><b>Зачем:</b> досмотр трейлера на пике интереса.</div></article>
+    <article class="ev rv" style="--r:-1.2deg"><div class="no"><span>Улика №5</span><s>Соревнование</s></div><h3>Лучший водитель зимника</h3><p>Таблица лидеров: кто доехал быстрее и собрал больше улик. Розыгрыш призов среди лучших в неделю премьеры.</p><div class="why"><b>Зачем:</b> повторные заезды и охват через рейтинг.</div></article>
+    <article class="ev rv" style="--r:.9deg"><div class="no"><span>Улика №6</span><s>Шеринг</s></div><h3>Фото улики в сторис</h3><p>Снимок улики фарами превращается в карточку для сторис с брендингом сериала и ссылкой на игру.</p><div class="why"><b>Зачем:</b> бесплатный охват от игроков.</div></article>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <div class="sec-head rv"><h2>Дорога <em>до премьеры</em></h2>
+  <p class="lead">Ориентир — около семи недель от брифа до запуска. Успеваем к премьере в начале февраля, если стартуем в декабре. Точный план фиксируем после брифа.</p></div>
+  <div class="road" id="road">
+    <div class="car" aria-hidden="true"><svg viewBox="0 0 34 58"><rect x="5" y="4" width="24" height="50" rx="9" fill="#efeee9"/><rect x="8" y="14" width="18" height="10" rx="3" fill="#20202a"/><rect x="8" y="36" width="18" height="8" rx="3" fill="#20202a"/><rect x="7" y="3" width="6" height="3" rx="1.5" fill="#ffe2a6"/><rect x="21" y="3" width="6" height="3" rx="1.5" fill="#ffe2a6"/><rect x="7" y="52" width="6" height="3" rx="1.5" fill="#ff3b30"/><rect x="21" y="52" width="6" height="3" rx="1.5" fill="#ff3b30"/></svg></div>
+    <div class="stage rv"><span class="km">1</span><div class="txt"><span class="wk">Неделя 1</span><h3>Бриф и концепт</h3><p>Задачи <span class="ok">Ökko</span>, механики, связь с сериалом, площадки. Утверждаем сценарий заезда и визуальный стиль.</p></div></div>
+    <div class="stage rv"><span class="km">2</span><div class="txt"><span class="wk">Недели 2–4</span><h3>Мир, механики, тесты</h3><p>Локации, машины и персонажи под бриф, улики и сюжет, звук. Параллельно — тестирование и оптимизация: следим, чтобы игра оставалась лёгкой и плавной на телефонах. Каждую неделю — сборка, которую можно открыть по ссылке.</p></div></div>
+    <div class="stage rv"><span class="km">3</span><div class="txt"><span class="wk">Неделя 5</span><h3>Сериал внутри игры</h3><p>Озвучка, кадры и постеры, финальный экран, награды и промокоды.</p></div></div>
+    <div class="stage rv"><span class="km">4</span><div class="txt"><span class="wk">Неделя 5</span><h3>Промо-сайт и аналитика</h3><p>Лендинг, домен и российский хостинг, метки рекламных каналов, счётчики. Документы по данным и уведомление Роскомнадзора — вместе с юристами. При необходимости — сборки под Telegram, VK, Яндекс.</p></div></div>
+    <div class="stage rv"><span class="km">5</span><div class="txt"><span class="wk">Неделя 6</span><h3>Тесты на телефонах</h3><p>Реальные Android и iPhone, мобильный интернет, слабые устройства. Правки по весу и управлению.</p></div></div>
+    <div class="stage fin rv"><span class="km">★</span><div class="txt"><span class="wk">Неделя 7</span><h3>Запуск к премьере</h3><p>Выкладка, мониторинг первых дней, быстрые правки. Обновления под выход новых серий.</p></div></div>
+  </div>
+  <p class="stela rv">Модерация в каталогах идёт отдельно: в Яндекс Играх — 3–5 рабочих дней.</p>
+</div></section>
+
+<section class="final" id="next"><div class="wrap rv">
+  <div class="lockup"><svg class="logo-goggy" viewBox="0 0 339 62" role="img" aria-label="GOGGY’CO"><use href="#gc-goggy"/></svg><svg class="xm" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="logo-okko" viewBox="0 0 87 31" role="img" aria-label="Okko"><use href="#gc-okko"/></svg></div>
+  <h2>Заводим двигатель на <em>брифе</em></h2>
+  <p class="lead">Давайте обсудим детали запуска «Трассы 2»: на каких площадках игра, какие награды для игроков, сколько героев сериала в ней будет. По итогам уточним план и сроки под дату премьеры.</p>
+  <div class="btns"><a class="btn pri" href="https://t.me/andrewalllow" target="_blank" rel="noopener">Телеграм<b>→</b></a><a class="btn" href="#play">Сыграть ещё раз<b>→</b></a></div>
+</div></section>
+</main>
+
+<div class="gm" id="gm" hidden role="dialog" aria-modal="true" aria-label="Игра «Дорога до Яркого»">
+  <div class="gm-bar"><span class="gm-t"><i aria-hidden="true"></i>Дорога до Яркого · прототип</span><button class="gm-x" id="gmClose" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"/></svg>Заглушить и закрыть</button></div>
+  <div class="gm-in" id="gmIn"></div>
+</div>
+
+<footer><div class="wrap">
+  <div class="f-top">
+    <div class="f-lock"><svg class="logo-goggy" viewBox="0 0 339 62" role="img" aria-label="GOGGY’CO"><use href="#gc-goggy"/></svg><svg class="xm" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="logo-okko" viewBox="0 0 87 31" role="img" aria-label="Okko"><use href="#gc-okko"/></svg></div>
+    <div class="f-links"><a href="https://goggyco.online" target="_blank" rel="noopener">goggyco.online</a><a href="https://t.me/andrewalllow" target="_blank" rel="noopener">Телеграм</a></div>
+  </div>
+  <div class="f-mid"><p>Коммерческое предложение для <span class="ok">Ökko</span>: промо‑игра к сериалу «Трасса 2», декабрь 2026</p><p>GOGGY’CO — агентство и продакшен спецпроектов и коллабораций</p></div>
+  <p class="f-src"><span>Источники:</span> <a href="https://yandex.ru/dev/games/doc/ru/concepts/requirements" target="_blank" rel="noopener">требования Яндекс Игр</a> · <a href="https://dev.vk.ru/en/games-catalog-rules" target="_blank" rel="noopener">правила каталога игр VK</a> · <a href="https://www.sostav.ru/blogs/276789/81696" target="_blank" rel="noopener">кейс <span class="ok">Ökko</span><svg class="xi" viewBox="0 0 10 10" role="img" aria-label="×"><path d="M2 2l6 6M8 2l-6 6"/></svg>Самокат в Telegram</a> · <a href="https://web.dev/blog/webgpu-supported-major-browsers" target="_blank" rel="noopener">WebGPU в браузерах</a> · <a href="https://docs.crazygames.com/requirements/technical/" target="_blank" rel="noopener">требования CrazyGames</a></p>
+</div></footer>
+
+<div class="hud" id="hud" aria-hidden="true"><div><b id="hudKm">4,3</b><small>км до Яркого</small></div><span class="sep"></span><div><span class="clock" id="hudClock">05:00</span><small>рассвет в 06:00</small></div></div>
+</div>
+<script>(function () {
+  var GAME_URL = 'game/index.html'; if (/ВСТАВЬТЕ/.test(GAME_URL)) GAME_URL = '';   // адрес игры на хостинге (Netlify): вставить вместо ../play/index.html?v=12
+  var root = document.getElementById('gc'); if (!root) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || root).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
+
+  /* ---------- hero: ignition, the title rises, slow push-in on scroll ---------- */
+  var inkC = document.createElement('canvas').getContext('2d');
+  var hero = $('.hero'), box = $('#hxBox');
+  $$('.hp-t .ln').forEach(function (ln, k) { var sp = document.createElement('span'); sp.textContent = ln.textContent; ln.textContent = ''; ln.appendChild(sp); sp.style.transitionDelay = (reduce ? 0 : 0.95 + k * 0.14) + 's'; });
+  if (reduce) hero.classList.add('go');
+  else { hero.classList.add('ign'); requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('go'); }, 60); }); }
+  var mx = 0, my = 0, tmx = 0, tmy = 0, hp = -1;
+  if (!reduce && matchMedia('(hover:hover)').matches) hero.addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; });
+  if (!reduce) (function depth() {
+    requestAnimationFrame(depth);
+    var p = Math.max(0, Math.min(1, window.scrollY / (hero.offsetHeight || innerHeight)));
+    mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+    if (Math.abs(p - hp) < 0.0005 && Math.abs(tmx - mx) < 0.001 && Math.abs(tmy - my) < 0.001) return;
+    hp = p; if (p >= 1) return;
+    hero.style.setProperty('--p', p.toFixed(4)); box.style.setProperty('--mx', mx.toFixed(4)); box.style.setProperty('--my', my.toFixed(4));
+  })();
+
+  /* ---------- blizzard: flakes fly at the viewer, faster when you scroll ---------- */
+  var cv = document.getElementById('snow');
+  if (cv && cv.getContext) {
+    var g = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), N = 0, P = [], boost = 0, lastY = window.scrollY, vis = true;
+    var size = function () { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); N = Math.round(Math.min(520, W * H / 2600)); P = []; for (var i = 0; i < N; i++) P.push(spawn(true)); };
+    var spawn = function (any) { return { x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: any ? Math.random() : 1, s: 0.6 + Math.random() * 1.4 }; };
+    window.addEventListener('resize', size); size();
+    window.addEventListener('scroll', function () { var y = window.scrollY; boost = Math.min(4, boost + Math.abs(y - lastY) * 0.02); lastY = y; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(hero);
+    var tPrev = 0;
+    (function frame(t) {
+      requestAnimationFrame(frame); if (!vis) return;
+      var dt = Math.min(0.05, (t - tPrev) / 1000 || 0.016); tPrev = t;
+      boost *= 0.94; var speed = (reduce ? 0.04 : 0.16) * (1 + boost), ox = W * 0.5 + Math.sin(t * 0.00025) * W * 0.06, oy = H * 0.56;
+      g.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], z0 = p.z; p.z -= speed * dt * p.s; p.x += 0.12 * dt; // a side wind
+        if (p.z <= 0.02) { P[i] = spawn(false); continue; }
+        var k = 0.5 / p.z, sx = ox + p.x * W * k, sy = oy + p.y * H * k;
+        if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) { P[i] = spawn(false); continue; }
+        var k0 = 0.5 / z0, px = ox + p.x * W * k0, py = oy + p.y * H * k0, a = Math.min(1, (1 - p.z) * 1.6), r = Math.max(0.5, (1 - p.z) * 2.6 * p.s);
+        g.strokeStyle = 'rgba(235,240,255,' + (a * 0.85).toFixed(3) + ')'; g.lineWidth = r; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(px, py); g.lineTo(sx, sy); g.stroke();
+      }
+    })(0);
+  }
+
+  /* ---------- reveal on scroll (the wiper wipes the frost off each picture) ---------- */
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  /* ---------- numbers count up ---------- */
+  $$('[data-count]').forEach(function (b) {
+    var to = parseFloat(b.getAttribute('data-count')), dec = +b.getAttribute('data-dec') || 0, fmt = function (v) { return v.toFixed(dec).replace('.', ','); };
+    if (reduce || !to) { b.textContent = fmt(to); return; }
+    b.textContent = fmt(0);
+    setTimeout(function () { var t0 = performance.now(); (function up(t) { var k = Math.min(1, (t - t0) / 1400); k = 1 - Math.pow(1 - k, 3); b.textContent = fmt(to * k); if (k < 1) requestAnimationFrame(up); })(t0); }, 1100);
+  });
+
+  /* ---------- the page is the road: km and clock in the HUD, active menu item ---------- */
+  var hud = $('#hud'), hKm = $('#hudKm'), hClk = $('#hudClock'), links = $$('.pill-nav a'), ind = $('.pill-nav .ind');
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var road = $('#road'), car = $('.car', road), stages = $$('.stage', road);
+  var tick = function () {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? Math.min(1, y / max) : 0;
+    hud.classList.toggle('on', y > innerHeight * 0.6 && y < max - 220);
+    hKm.textContent = (4.3 * (1 - f)).toFixed(1).replace('.', ',');
+    var m = Math.round(f * 60); hClk.textContent = m >= 60 ? '06:00' : '05:' + (m < 10 ? '0' : '') + m;
+    var cur = -1; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    if (ind) { if (cur >= 0) { var a = links[cur]; ind.style.opacity = 1; ind.style.width = a.offsetWidth - 20 + 'px'; ind.style.transform = 'translateX(' + (a.offsetLeft + 10) + 'px)'; } else ind.style.opacity = 0; }
+    if (road && car) {
+      var r = road.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height));
+      car.style.setProperty('--cy', (p * (r.height - 58)).toFixed(1) + 'px');
+      stages.forEach(function (s) { s.classList.toggle('pass', s.getBoundingClientRect().top + 30 < innerHeight * 0.55); });
+    }
+  };
+  var mvT = 0; window.addEventListener('scroll', function () { hud.classList.add('moving'); clearTimeout(mvT); mvT = setTimeout(function () { hud.classList.remove('moving'); }, 1300); }, { passive: true });   // on phones the km counter shows only while you scroll
+  window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', tick); tick();
+
+  /* ---------- road signs tilt toward the cursor ---------- */
+  if (!reduce && matchMedia('(hover:hover)').matches) $$('[data-tilt]').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)'; });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  });
+
+  /* header backdrop once the poster is behind us */
+  var topBar = $('.top');
+  if (topBar) { var tb = function () { topBar.classList.toggle('scrolled', window.scrollY > innerHeight * 0.6); }; window.addEventListener('scroll', tb, { passive: true }); tb(); }
+
+  /* ---------- optical left edge: wide display capitals carry side bearings, so big headings sit a few pixels right of the text below; pull each heading left by its first letter's bearing ---------- */
+  function inkAlign() {
+    $$('h2, .eyebrow').forEach(function (el) {
+      if (el.closest('.final') || !el.offsetParent) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, ch = '';
+      while ((n = w.nextNode())) { var t = n.textContent.replace(/^\s+/, ''); if (t) { ch = t[0]; break; } }
+      if (!ch) return; var cs = getComputedStyle(n.parentElement);
+      inkC.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = inkC.measureText(cs.textTransform === 'uppercase' ? ch.toUpperCase() : ch);
+      el.style.marginLeft = Math.max(-12, Math.min(4, m.actualBoundingBoxLeft)).toFixed(1) + 'px';
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(inkAlign); else inkAlign();
+  window.addEventListener('resize', function () { clearTimeout(inkAlign.t); inkAlign.t = setTimeout(inkAlign, 150); });
+
+  /* ---------- the game: turn the key, the iframe loads in place ---------- */
+  var boot = $('#boot'), gbox = $('#gameBox'), full = $('#fullLink');
+  if (full) { if (GAME_URL) full.href = GAME_URL; else full.style.display = 'none'; }
+  var gm = $('#gm'), gmIn = $('#gmIn'), gmClose = $('#gmClose'), gmT = 0;
+  function gameOpen() {
+    var f = document.createElement('iframe'); f.src = GAME_URL; f.title = 'Дорога до Яркого — игра';
+    f.setAttribute('allow', 'fullscreen; autoplay; gyroscope; accelerometer'); f.setAttribute('allowfullscreen', '');
+    gmIn.appendChild(f); gm.hidden = false; document.documentElement.classList.add('gc-lock');
+    requestAnimationFrame(function () { gm.classList.add('on'); setTimeout(function () { try { f.focus(); } catch (e) {} }, 400); });
+  }
+  function gameClose() {
+    if (gm.hidden) return; gm.classList.remove('on'); document.documentElement.classList.remove('gc-lock');
+    clearTimeout(gmT); gmT = setTimeout(function () { gmIn.innerHTML = ''; gm.hidden = true; }, 450); /* removing the iframe stops the engine, sound and rendering */
+    boot.classList.remove('starting'); $('.boot-t', boot).textContent = 'Завести двигатель'; $('.boot-s', boot).textContent = 'Откроется поверх страницы · 20 МБ'; boot.focus();
+  }
+  if (boot) boot.addEventListener('click', function () {
+    if (!GAME_URL) { $('.boot-s', boot).textContent = 'Игра подключится после размещения на хостинге'; return; }
+    if (boot.classList.contains('starting')) return;
+    boot.classList.add('starting'); $('.boot-t', boot).textContent = 'Заводим…';
+    setTimeout(gameOpen, 700);
+  });
+  if (gmClose) gmClose.addEventListener('click', gameClose);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') gameClose(); });
+})();
+</script></body></html>
