@@ -208,7 +208,7 @@ body.touring #hint,body.touring #sub{opacity:0!important}
 </div></section>
 <script>
 // show any start-up failure on screen instead of a frozen loading bar
-(function(){ var shown=false; function show(m){ if(shown) return; shown=true; var el=document.getElementById('loadtxt'); if(el){ el.textContent='Ошибка: '+m; el.style.color='#ff8a7a'; el.style.maxWidth='80vw'; el.style.textAlign='center'; } }
+(function(){ var shown=false; function show(m){ if(shown) return; shown=true; var el=document.getElementById('loadtxt'); if(el){ console.error(m); el.textContent=/WebGL/.test(m)?'Браузер не поддерживает 3D-графику. Обновите телефон до iOS 15 или новее либо откройте в Chrome.':'Не получилось загрузить игру. Проверьте интернет и обновите страницу.'; el.style.color='#ff8a7a'; el.style.maxWidth='80vw'; el.style.textAlign='center'; } }
   window.__showErr=show;
   window.addEventListener('error',function(e){ show((e.message||'неизвестная')+(e.lineno?' ('+e.lineno+':'+e.colno+')':'')); });
   window.addEventListener('unhandledrejection',function(e){ show(String(e.reason&&e.reason.message||e.reason)); });
