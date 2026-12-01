@@ -646,7 +646,7 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
 <div class="hud" id="hud" aria-hidden="true"><div><b id="hudKm">4,3</b><small>км до Яркого</small></div><span class="sep"></span><div><span class="clock" id="hudClock">05:00</span><small>рассвет в 06:00</small></div></div>
 </div>
 <script>(function () {
-  var GAME_URL = 'game/index.html'; if (/ВСТАВЬТЕ/.test(GAME_URL)) GAME_URL = '';   // адрес игры на хостинге (Netlify): вставить вместо ../play/index.html?v=12
+  var GAME_URL = 'game/index.html'; if (/ВСТАВЬТЕ/.test(GAME_URL)) GAME_URL = '';   // адрес игры на хостинге (Netlify): вставить вместо https://aigoggyco-pixel.github.io/goggyco-assets/okko-game/play/index.html?v=12
   var root = document.getElementById('gc'); if (!root) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || root).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
