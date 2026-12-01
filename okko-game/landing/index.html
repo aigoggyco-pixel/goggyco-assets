@@ -264,7 +264,7 @@ html:not(.js) #gc .rv{opacity:1;transform:none}
 #gc .road{position:relative;margin-top:10px}
 #gc .road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:64px;transform:translateX(-50%);border-radius:32px;background:linear-gradient(180deg,#121116,#0c0b10);border:1px solid var(--line)}
 #gc .road::after{content:"";position:absolute;left:50%;top:18px;bottom:18px;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 22px,transparent 22px 40px)}
-#gc .car{position:absolute;left:50%;top:0;z-index:3;width:34px;height:58px;transform:translate(-50%,var(--cy,0px));transition:transform .15s linear}
+#gc .car{position:absolute;left:50%;top:0;z-index:3;width:34px;height:58px;transform:translate(-50%,0);will-change:transform}
 #gc .car svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(255,214,140,.55))}
 #gc .stage{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;gap:0 36px;align-items:center;padding:26px 0}
 #gc .stage .km{grid-column:2;justify-self:center;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#000;border:2px solid rgba(255,255,255,.35);font:900 12px var(--f-display);transition:background .4s,border-color .4s}
@@ -714,6 +714,15 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
   var hud = $('#hud'), hKm = $('#hudKm'), hClk = $('#hudClock'), links = $$('.pill-nav a'), ind = $('.pill-nav .ind');
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var road = $('#road'), car = $('.car', road), stages = $$('.stage', road);
+  /* the car rides the road on its own frame loop: it eases to the scroll position instead of jumping on each scroll event (it looked stuck in Safari) */
+  var carY = null, carRaf = 0;
+  var carGo = function () { if (!carRaf) carRaf = requestAnimationFrame(carStep); };
+  var carStep = function () {
+    carRaf = 0; var r = road.getBoundingClientRect(), h = car.offsetHeight || 58, p = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height)), t = p * (r.height - h);
+    carY = carY === null || reduce ? t : carY + (t - carY) * 0.2;
+    car.style.transform = 'translate(-50%,' + carY.toFixed(1) + 'px)';
+    if (Math.abs(t - carY) > 0.3) carGo();
+  };
   var tick = function () {
     var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? Math.min(1, y / max) : 0;
     hud.classList.toggle('on', y > innerHeight * 0.6 && y < max - 220);
@@ -723,8 +732,7 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     if (ind) { if (cur >= 0) { var a = links[cur]; ind.style.opacity = 1; ind.style.width = a.offsetWidth - 20 + 'px'; ind.style.transform = 'translateX(' + (a.offsetLeft + 10) + 'px)'; } else ind.style.opacity = 0; }
     if (road && car) {
-      var r = road.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height));
-      car.style.setProperty('--cy', (p * (r.height - 58)).toFixed(1) + 'px');
+      carGo();
       stages.forEach(function (s) { s.classList.toggle('pass', s.getBoundingClientRect().top + 30 < innerHeight * 0.55); });
     }
   };
