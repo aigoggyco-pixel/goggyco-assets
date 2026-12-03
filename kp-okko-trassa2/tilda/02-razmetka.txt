@@ -32,7 +32,7 @@
     <h2>Больше двух лет делаем контент для&nbsp;<svg class="okko-w" viewBox="0 0 87 31" role="img" aria-label="Ökko"><use href="#gc-okko"/></svg></h2>
     <p class="lead">Рекламные ролики, интро для шоу, нейросетевые визуалы для сцены и другие форматы. Команду Ökko, её процессы и требования к качеству мы знаем по совместной работе.</p>
     <div class="works">
-      <figure class="work"><img id="w1" alt="Хлопушка с надписью Ökko × Спартак в красной студии"><figcaption><b><svg class="okko-w" viewBox="0 0 87 31" role="img" aria-label="Ökko"><use href="#gc-okko"/></svg> × «Спартак»</b><span>Режиссёрская версия ролика</span></figcaption></figure>
+      <figure class="work"><img id="w1" alt="Хлопушка с надписью Ökko × Спартак в красной студии"><figcaption><b><svg class="okko-w" viewBox="0 0 87 31" role="img" aria-label="Ökko"><use href="#gc-okko"/></svg> × «Спартак»</b><span>Рекламная кампания</span></figcaption></figure>
       <figure class="work"><img id="w2" alt="Дворовый каток ночью, надпись «Джерси-пакет», логотипы Ökko и Самоката"><figcaption><b><svg class="okko-w" viewBox="0 0 87 31" role="img" aria-label="Ökko"><use href="#gc-okko"/></svg> × Самокат</b><span>Ролик «Джерси-пакет»</span></figcaption></figure>
       <figure class="work"><img id="w3" alt="Обложка «Догументалок»: собака смотрит на зелёную долину"><figcaption><b>«Догументалки»</b><span>Проект для Ökko</span></figcaption></figure>
       <figure class="work"><img id="w4" alt="Ледяная арка на арене, надпись «Команда Тутберидзе» и знак Ökko"><figcaption><b>«Команда Тутберидзе»</b><span>Интро шоу</span></figcaption></figure>
