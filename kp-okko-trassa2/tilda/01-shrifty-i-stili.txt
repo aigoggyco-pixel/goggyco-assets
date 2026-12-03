@@ -381,7 +381,7 @@ body,#kp{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb)
 #kp .bye-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #kp .bye-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-#kp .okko-w{display:inline-block;height:.9em;width:auto;aspect-ratio:87/31;fill:currentColor;vertical-align:baseline;transform:translateY(.02em)}
+#kp .okko-w{display:inline-block;height:.69em;width:auto;aspect-ratio:87/31;fill:currentColor;vertical-align:baseline;transform:translateY(.013em)}
 
 /* Tilda */
 #allrecords{background:var(--bg)}
