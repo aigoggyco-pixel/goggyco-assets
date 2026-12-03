@@ -439,7 +439,7 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
     <h3>Версия с подруливанием</h3>
     <p style="margin:0;max-width:70ch;line-height:1.55;color:var(--body)">Вы просили добавить такую версию — добавили. Здесь машина сама набирает скорость: повлиять на неё или остановиться нельзя. Игрок только подруливает. Когда рядом улика или что-то, на что стоит обратить внимание, машина сама притормаживает.</p>
     <div class="ctl"><span><kbd>A</kbd><kbd>D</kbd>руль</span><span><kbd>F</kbd>снять улику</span><span>Газа и тормоза нет</span></div>
-    <a class="btn pri" href="https://aigoggyco-pixel.github.io/goggyco-assets/okko-game/play-auto/index.html?v=3" target="_blank" rel="noopener">Сыграть с подруливанием<b>→</b></a>
+    <a class="btn pri" id="autoGo" href="https://aigoggyco-pixel.github.io/goggyco-assets/okko-game/play-auto/index.html?v=3" target="_blank" rel="noopener">Сыграть с подруливанием<b>→</b></a>
   </div>
 </div></section>
 
@@ -779,8 +779,8 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
   var boot = $('#boot'), gbox = $('#gameBox'), full = $('#fullLink');
   if (full) { if (GAME_URL) full.href = GAME_URL; else full.style.display = 'none'; }
   var gm = $('#gm'), gmIn = $('#gmIn'), gmClose = $('#gmClose'), gmT = 0;
-  function gameOpen() {
-    var f = document.createElement('iframe'); f.src = GAME_URL; f.title = 'Дорога до Яркого — игра';
+  function gameOpen(u) {
+    var f = document.createElement('iframe'); f.src = (typeof u === 'string' && u) || GAME_URL; f.title = 'Дорога до Яркого — игра';
     f.setAttribute('allow', 'fullscreen; autoplay; gyroscope; accelerometer'); f.setAttribute('allowfullscreen', '');
     gmIn.appendChild(f); gm.hidden = false; document.documentElement.classList.add('gc-lock');
     requestAnimationFrame(function () { gm.classList.add('on'); setTimeout(function () { try { f.focus(); } catch (e) {} }, 400); });
@@ -796,6 +796,7 @@ html.gc-lock,html.gc-lock body{overflow:hidden!important}
     boot.classList.add('starting'); $('.boot-t', boot).textContent = 'Заводим…';
     setTimeout(gameOpen, 700);
   });
+  var autoGo = $('#autoGo'); if (autoGo) autoGo.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (!gm.hidden) return; gameOpen(autoGo.href); });
   if (gmClose) gmClose.addEventListener('click', gameClose);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') gameClose(); });
 })();
