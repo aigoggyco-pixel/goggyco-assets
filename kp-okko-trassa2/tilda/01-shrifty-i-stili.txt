@@ -282,8 +282,8 @@ body,#kp{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb)
 #kp .clients{margin-top:clamp(22px,3vw,36px);padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #kp .clients p{font-size:13px;color:var(--faint);margin-bottom:16px}
 #kp .clients .scroll{-webkit-overflow-scrolling:touch}
-#kp .crow{display:flex;align-items:center;gap:2.4%;min-width:960px}
-#kp .crow .c-okko{flex:0 0 4.8%;width:4.8%;height:auto;fill:#fff;opacity:.92;transform:translateY(-4%)}
+#kp .crow{display:flex;align-items:center;gap:1.837%;min-width:1040px}
+#kp .crow .c-okko{flex:0 0 4.153%;width:4.153%;height:auto;fill:#fff;opacity:.92;transform:translateY(-4%)}
 #kp .clients img{flex:1 1 0;min-width:0;width:auto;height:auto;opacity:.92}
 
 #kp /* task facts */
