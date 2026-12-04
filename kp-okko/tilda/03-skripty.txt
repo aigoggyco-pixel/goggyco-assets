@@ -1,0 +1,213 @@
+<!-- Блок 3 из 3: скрипты. Ставится последним -->
+<script>
+(function(){
+function kpStart(){
+
+(function(){
+var IMG={"ip": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/ip.webp", "ip2": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/ip2.webp", "cv": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/cv.webp", "v1p": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/v1p.webp", "v1a": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g1a.webp", "v1b": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g1b.webp", "v1c": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g1c.webp", "v1p2": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/v1p2.webp", "v1a2": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g2a.webp", "v1b2": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g2b.webp", "v1c2": "https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/img/g2c.webp"};
+document.getElementById('cvimg').src=IMG.cv;
+function vid(id,badId,src,poster){
+  var iv=document.getElementById(id),bad=document.getElementById(badId);
+  iv.poster=poster;
+  iv.addEventListener('error',function(){iv.removeAttribute('controls');bad.hidden=false});
+  iv.src=src;
+}
+vid('introV','introBad','https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/video/bubokko-intro.mp4',IMG.ip);
+vid('outroV','outroBad','https://cdn.jsdelivr.net/gh/aigoggyco-pixel/goggyco-assets@main/kp-okko/video/bubokko-snyato.mp4',IMG.ip2);
+var V=[
+ {id:'v1',n:'1',title:'Гостиная с ореховым комодом',
+  txt:'Спокойный тёплый зал. Первую точку съёмки ставим у длинного орехового комода, вторую в другой части зала, у окна с диванами и торшером. Интерьер один, фоны разные. Кресло, лампы и подушки привозим свои.',
+  spec:'<b>53 м<sup>2</sup></b>, потолок <b>4,7 м</b>. В карточке зала заявлена запись чистого звука.',
+  hx:262,plan:'v1',
+  spots:[
+   {s:'',name:'Точка 1. У комода',who:'Первый специалист',pos:[262,112],fov:78,aim:[215,20],cams:{a:[232,246],b:[338,222],c:[268,254]},dp:[190,238,-44,-12],op:[374,240,-84,16],
+    moves:['<b>Кресло.</b> Привозим бежевое округлое кресло, ставим перед комодом и разворачиваем к режоперу. Кожаные кресла зала уносим.','<b>Лампы.</b> Лампы зала с комода убираем. Ставим свои: белую из двух дисков на хромированной ножке и маленькую рифлёную. На столик ставим ночник с рельефным плафоном.','<b>Столик.</b> Журнальный столик зала переносим слева от кресла.','<b>Стена.</b> Снимаем абстрактную картину, на её место вешаем два постера.']},
+   {s:'2',name:'Точка 2. У окна',who:'Второй специалист',pos:[286,221],fov:84,aim:[400,229],cams:{a:[110,150],b:[172,262],c:[104,184]},dp:[142,118,12,4],op:[136,262,-64,-11],
+    moves:['<b>Кресло.</b> То же бежевое кресло переносим к окну и ставим перед светлым диваном.','<b>Свет.</b> Шторы закрыты, горит торшер зала. На комод ставим маленькую рифлёную лампу, на столик ночник с рельефным плафоном.','<b>Подушки.</b> На оба дивана кладём по две фиолетовые подушки вместо подушек зала.','<b>Ковёр.</b> Узорный ковёр убираем, кладём однотонный серо-бежевый.','<b>Стена.</b> Картину у полки меняем на вторую пару постеров.']}
+  ]}
+];
+var SH=[
+ {k:'p',t:'Зал как есть',l:'Фото зала из каталога студии',ph:1},
+ {k:'a',t:'Камера A',l:'Камера A, общий план'},
+ {k:'b',t:'Камера B',l:'Камера B, средний план'},
+ {k:'c',t:'Камера C',l:'Камера C, крупный план'}
+];
+function plan(v,sp){
+  var hx=v.hx,hy=112,s='';
+  s+='<rect class="room" x="20" y="20" width="380" height="262" rx="4"/>';
+  s+='<rect class="rug" x="'+(v.plan==='v1'?150:120)+'" y="'+(v.plan==='v1'?78:96)+'" width="204" height="104" rx="6"/>';
+  if(v.plan==='v1'){
+    s+='<rect class="fur" x="34" y="26" width="34" height="18" rx="2"/><text x="34" y="57">стеллаж</text>';
+    s+='<rect class="fur" x="150" y="26" width="170" height="20" rx="3"/><text x="212" y="60">комод</text>';
+    s+='<circle class="lamp" cx="166" cy="36" r="5"/><circle class="lamp" cx="304" cy="36" r="5"/>';
+    s+='<rect class="post" x="212" y="19" width="20" height="5"/><rect class="post" x="238" y="19" width="20" height="5"/><text x="208" y="14">постеры</text>';
+    s+='<circle class="fur" cx="350" cy="44" r="12"/><text x="330" y="70">растение</text>';
+    s+='<line class="win" x1="400" y1="110" x2="400" y2="230"/><text x="338" y="104">окно, шторы</text>';
+    s+='<rect class="fur" x="358" y="128" width="32" height="92" rx="8"/><text x="356" y="122">диван</text><rect class="fur" x="300" y="264" width="86" height="14" rx="6"/>';
+    
+    
+  }else{
+    s+='<line class="wood" x1="20" y1="24" x2="20" y2="200"/><text x="28" y="120">панели</text>';
+    s+='<line class="door" x1="70" y1="20" x2="112" y2="20"/><text x="76" y="36">вход</text>';
+    s+='<rect class="fur" x="210" y="26" width="140" height="22" rx="3"/><text x="262" y="62">комод</text>';
+    s+='<circle class="lamp" cx="334" cy="37" r="5"/>';
+    s+='<rect class="post" x="250" y="19" width="20" height="5"/><rect class="post" x="276" y="19" width="20" height="5"/><text x="246" y="14">постеры</text>';
+    s+='<circle class="lamp" cx="190" cy="50" r="6"/><text x="150" y="70">торшер</text>';
+    s+='<line class="win" x1="400" y1="70" x2="400" y2="240"/><text x="336" y="68">окна, шторы</text>';
+    s+='<rect class="ghost" x="36" y="232" width="60" height="18" rx="6"/><text x="30" y="266">длинный столик</text>';
+    s+='<rect class="fur" x="360" y="140" width="30" height="90" rx="8"/><text x="356" y="134">диван</text><circle class="lamp" cx="374" cy="244" r="5"/>';
+    s+='<circle class="fur" cx="'+(hx-104)+'" cy="'+(hy+4)+'" r="10"/><text x="'+(hx-128)+'" y="'+(hy+28)+'">растение</text>';
+  }
+  v.spots.forEach(function(o,i){
+    var x=o.pos[0],y=o.pos[1],on=o===sp;
+    if(on){
+      s+='<rect class="fur" x="'+(x-20)+'" y="'+(y-19)+'" width="40" height="38" rx="12"/><circle class="hero" cx="'+x+'" cy="'+y+'" r="9"/><circle class="toy" cx="'+(x-6)+'" cy="'+(y+11)+'" r="5"/>';
+    }else{
+      s+='<rect class="other" x="'+(x-20)+'" y="'+(y-19)+'" width="40" height="38" rx="12"/><text x="'+(x-17)+'" y="'+(y+4)+'">точка '+(i+1)+'</text>';
+    }
+  });
+  var X=sp.pos[0],Y=sp.pos[1],cams=sp.cams,d=sp.dp,o=sp.op;
+  s+='<circle class="ghost" cx="'+d[0]+'" cy="'+d[1]+'" r="8"/><text x="'+(d[0]+d[2])+'" y="'+(d[1]+d[3])+'">режопер</text>';
+  s+='<circle class="ghost" cx="'+o[0]+'" cy="'+o[1]+'" r="8"/><text x="'+(o[0]+o[2])+'" y="'+(o[1]+o[3])+'">2-й оператор</text>';
+  var FOV={a:sp.fov,b:40,c:22},cid='clip'+v.id+sp.s;
+  s+='<clipPath id="'+cid+'"><rect x="21" y="21" width="378" height="260"/></clipPath>';
+  ['a','b','c'].forEach(function(k){
+    var c=cams[k],T=(k==='a'&&sp.aim)?sp.aim:[X,Y],ang=Math.atan2(T[1]-c[1],T[0]-c[0]),h=FOV[k]*Math.PI/360,R=560;
+    s+='<polygon class="cone" data-k="'+k+'" clip-path="url(#'+cid+')" points="'+c[0]+','+c[1]+' '+(c[0]+R*Math.cos(ang-h)).toFixed(1)+','+(c[1]+R*Math.sin(ang-h)).toFixed(1)+' '+(c[0]+R*Math.cos(ang+h)).toFixed(1)+','+(c[1]+R*Math.sin(ang+h)).toFixed(1)+'"/>';
+  });
+  ['a','b','c'].forEach(function(k){
+    var c=cams[k];
+    s+='<g class="cam" data-k="'+k+'" tabindex="0" role="button" aria-label="Камера '+k.toUpperCase()+'"><rect x="'+(c[0]-12)+'" y="'+(c[1]-10)+'" width="24" height="20" rx="5"/><text x="'+(c[0]-4)+'" y="'+(c[1]+4)+'">'+k.toUpperCase()+'</text></g>';
+  });
+  return '<svg viewBox="0 0 420 300" role="img" aria-label="Схема расстановки, вид сверху">'+s+'</svg>';
+}
+var UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.700H7"/></svg>';
+var DN=UP.replace('<svg ','<svg style="transform:rotate(180deg)" ');
+var KEY='kp-okko-interview-v3',state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+document.getElementById('covers').innerHTML=V[0].spots.map(function(sp,i){
+  return '<a class="cover" href="#v1s'+(i+1)+'"><img alt="'+sp.name+'" src="'+IMG['v1a'+sp.s]+'"><span><b>'+sp.name.replace(/^Точка \d\. /,'')+'</b><i>Точка '+(i+1)+'</i></span></a>';
+}).join('');
+
+document.getElementById('variants').innerHTML=V.map(function(v){
+  return '<section class="var" id="'+v.id+'">'+
+  '<div class="var-h"><div><h2>'+v.title+'</h2><p class="txt">'+v.txt+'</p><p class="spec">'+v.spec+'</p></div></div>'+
+  v.spots.map(function(sp,i){
+    function im(k){return IMG[v.id+k+sp.s]}
+    return '<div class="spot" id="'+v.id+'s'+(i+1)+'" data-i="'+i+'"><div class="spot-h"><h3>'+sp.name+'</h3><p>'+sp.who+', Бубокко и постеры Ökko</p></div>'+
+    '<div class="stage"><div class="mon"><div class="pgm">'+
+    SH.map(function(s){return '<img data-k="'+s.k+'" alt="'+sp.name+'. '+s.l+'" src="'+im(s.k)+'">'}).join('')+
+    '<div class="tally"><i></i><span></span></div></div>'+
+    '<div class="multi">'+SH.map(function(s){return '<button type="button" class="src'+(s.ph?' ph':'')+'" data-k="'+s.k+'"><img alt="" src="'+im(s.k)+'"><span>'+s.t+'</span></button>'}).join('')+'</div>'+
+    '<div class="mon-f"><span>Нажмите на кадр или на камеру на схеме</span><button type="button" class="auto">Показать смену камер</button></div></div>'+
+    '<div class="side"><div class="plan"><h3>Схема площадки</h3>'+plan(v,sp)+'<p>Сектор показывает, что попадает в кадр выбранной камеры. Пунктиром отмечены режопер, второй оператор и '+(i?'первая':'вторая')+' точка. '+(v.plan==='v1'?'Где вход в зал, уточним у студии.':'Вход отмечен жёлтым.')+'</p></div>'+
+    '<div class="todo"><h3>Что делаем на этой точке</h3><ul>'+sp.moves.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul></div></div></div></div>';
+  }).join('')+
+  '<div class="rx"><div><div class="votes"><button type="button" class="vote like" aria-pressed="false">'+UP+'Подходит</button><button type="button" class="vote dis" aria-pressed="false">'+DN+'Не подходит</button></div></div>'+
+  '<div><label for="c-'+v.id+'">Комментарий: что оставить, что поменять</label><textarea id="c-'+v.id+'"></textarea><div class="rx-b"><div class="saved" aria-live="polite"></div><button type="button" class="send">Отправить</button></div></div></div>'+
+  '</section>';
+}).join('');
+
+V.forEach(function(v){
+  var secV=document.getElementById(v.id);
+  secV.querySelectorAll('.spot').forEach(function(sec){
+  var imgs=sec.querySelectorAll('.pgm img'),srcs=sec.querySelectorAll('.src'),cams=sec.querySelectorAll('.cam'),cones=sec.querySelectorAll('.cone'),tally=sec.querySelector('.tally'),auto=sec.querySelector('.auto'),timer=null;
+  function show(k){
+    var sh=SH.filter(function(s){return s.k===k})[0];
+    imgs.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});
+    srcs.forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+    cams.forEach(function(c){c.classList.toggle('on',c.dataset.k===k)});
+    cones.forEach(function(c){c.classList.toggle('on',c.dataset.k===k)});
+    tally.className='tally'+(sh.ph?' ph':'');tally.querySelector('span').textContent=sh.l;
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;auto.textContent='Показать смену камер'}}
+  srcs.forEach(function(b){b.addEventListener('click',function(){stop();show(b.dataset.k)})});
+  cams.forEach(function(c){
+    c.addEventListener('click',function(){stop();show(c.dataset.k)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(c.dataset.k)}});
+  });
+  auto.addEventListener('click',function(){
+    if(timer){stop();return}
+    var seq=['a','b','c','a','c','b'],n=0;show(seq[0]);auto.textContent='Остановить';
+    timer=setInterval(function(){n=(n+1)%seq.length;show(seq[n])},1800);
+  });
+  show('a');
+  });
+  var sec=secV;
+  var st=state[v.id]||(state[v.id]={vote:'',text:''}),like=sec.querySelector('.like'),dis=sec.querySelector('.dis'),ta=sec.querySelector('textarea'),saved=sec.querySelector('.saved'),t2=null;
+  function paint(){like.classList.toggle('on',st.vote==='like');dis.classList.toggle('on',st.vote==='dis');like.setAttribute('aria-pressed',st.vote==='like');dis.setAttribute('aria-pressed',st.vote==='dis');sum()}
+  like.addEventListener('click',function(){st.vote=st.vote==='like'?'':'like';save();paint()});
+  dis.addEventListener('click',function(){st.vote=st.vote==='dis'?'':'dis';save();paint()});
+  ta.value=st.text||'';
+  ta.addEventListener('input',function(){st.text=ta.value;save();saved.textContent=''});
+  sec.querySelector('.rx .send').addEventListener('click',function(){clearTimeout(t2);st.text=ta.value;st.sent=ta.value.trim();save();sum();saved.innerHTML=st.sent?'Отправлено. Комментарий в блоке <a href="#sum">«Что вы отметили»</a>':'Напишите комментарий, чтобы отправить'});
+  paint();
+});
+function sum(){
+  var g=document.getElementById('sumG');
+  g.innerHTML=V.map(function(v){
+    var st=state[v.id]||{},lab=st.vote==='like'?'Подходит':st.vote==='dis'?'Не подходит':'Пока без оценки';
+    return '<div class="sum-c"><b>'+v.title+'</b><span class="st '+(st.vote||'')+'">'+lab+'</span>'+(st.sent?'<p>'+esc(st.sent)+'</p><button type="button" class="del" data-id="'+v.id+'">Удалить комментарий</button>':'')+'</div>';
+  }).join('');
+  eq();if(window.kpAlign)kpAlign();
+}
+document.getElementById('sumG').addEventListener('click',function(e){
+  var b=e.target.closest('.del');if(!b)return;
+  var id=b.dataset.id,st=state[id];if(!st)return;
+  st.sent='';st.text='';save();
+  var sec=document.getElementById(id);sec.querySelector('textarea').value='';sec.querySelector('.saved').textContent='';
+  sum();
+});
+function eq(){
+  var bs=document.querySelectorAll('#sumG .sum-c b'),h=0;
+  bs.forEach(function(b){b.style.minHeight=''});
+  if(bs.length<2||bs[0].getBoundingClientRect().top!==bs[1].getBoundingClientRect().top)return;
+  bs.forEach(function(b){h=Math.max(h,b.getBoundingClientRect().height)});
+  bs.forEach(function(b){b.style.minHeight=h+'px'});
+}
+addEventListener('resize',eq);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
+sum();
+})();
+
+/* оптическое выравнивание: убираем левый отступ первой буквы у крупных надписей */
+(function(){
+  /* Left side bearing of each glyph, in em, read from the font files at build time.
+     No measuring in the browser, so alignment does not depend on when fonts finish loading. */
+  var BEAR={"E900": {"!": 0.062, "\"": 0.033, "#": 0.063, "$": 0.033, "%": 0.037, "&": 0.039, "'": 0.06, "(": 0.076, ")": 0.04, "*": 0.102, "+": 0.147, ",": 0.034, "-": 0.0, ".": 0.073, "/": -0.135, "0": 0.061, "1": 0.135, "2": 0.085, "3": 0.075, "4": 0.067, "5": 0.08, "6": 0.085, "7": 0.079, "8": 0.082, "9": 0.081, ":": 0.073, ";": 0.034, "<": 0.033, "=": 0.147, ">": 0.26, "?": 0.038, "@": 0.06, "A": 0.007, "B": 0.087, "C": 0.073, "D": 0.087, "E": 0.087, "F": 0.087, "G": 0.073, "H": 0.087, "I": 0.087, "J": 0.033, "K": 0.087, "L": 0.087, "M": 0.087, "N": 0.087, "O": 0.073, "P": 0.087, "Q": 0.073, "R": 0.087, "S": 0.073, "T": 0.027, "U": 0.083, "V": 0.013, "W": 0.027, "X": 0.027, "Y": 0.013, "Z": 0.057, "[": 0.087, "\\": 0.033, "]": 0.013, "^": 0.008, "_": 0.0, "`": 0.092, "a": 0.052, "b": 0.073, "c": 0.053, "d": 0.053, "e": 0.053, "f": 0.047, "g": 0.053, "h": 0.073, "i": 0.073, "j": 0.033, "k": 0.073, "l": 0.073, "m": 0.073, "n": 0.073, "o": 0.053, "p": 0.073, "q": 0.053, "r": 0.073, "s": 0.05, "t": 0.04, "u": 0.073, "v": 0.023, "w": 0.033, "x": 0.03, "y": 0.023, "z": 0.047, "{": 0.068, "|": 0.155, "}": 0.045, "~": 0.091, "¡": 0.062, "¢": 0.15, "£": 0.048, "¤": 0.061, "¥": 0.055, "¦": 0.155, "§": 0.091, "¨": 0.074, "©": 0.073, "ª": 0.038, "«": 0.033, "¬": 0.26, "­": 0.0, "®": 0.073, "¯": 0.064, "°": 0.06, "±": 0.147, "²": 0.058, "³": 0.053, "´": 0.145, "µ": 0.073, "¶": 0.057, "·": 0.073, "¸": 0.16, "¹": 0.087, "º": 0.038, "»": 0.06, "¼": 0.087, "½": 0.087, "¾": 0.053, "¿": 0.073, "Ё": 0.087, "Ђ": 0.027, "Ѓ": 0.087, "Є": 0.073, "Ѕ": 0.073, "І": 0.087, "Ї": 0.011, "Ј": 0.033, "Љ": 0.013, "Њ": 0.087, "Ћ": 0.027, "Ќ": 0.087, "Ў": 0.007, "Џ": 0.087, "А": 0.007, "Б": 0.087, "В": 0.087, "Г": 0.087, "Д": -0.007, "Е": 0.087, "Ж": 0.0, "З": 0.073, "И": 0.087, "Й": 0.087, "К": 0.087, "Л": 0.013, "М": 0.087, "Н": 0.087, "О": 0.073, "П": 0.087, "Р": 0.087, "С": 0.073, "Т": 0.027, "У": 0.007, "Ф": 0.067, "Х": 0.027, "Ц": 0.087, "Ч": 0.06, "Ш": 0.087, "Щ": 0.087, "Ъ": 0.0, "Ы": 0.087, "Ь": 0.087, "Э": 0.073, "Ю": 0.087, "Я": 0.08, "а": 0.052, "б": 0.053, "в": 0.073, "г": 0.073, "д": 0.013, "е": 0.053, "ж": -0.007, "з": 0.053, "и": 0.073, "й": 0.073, "к": 0.073, "л": 0.013, "м": 0.073, "н": 0.073, "о": 0.053, "п": 0.073, "р": 0.073, "с": 0.053, "т": 0.007, "у": 0.023, "ф": 0.053, "х": 0.03, "ц": 0.073, "ч": 0.053, "ш": 0.073, "щ": 0.073, "ъ": 0.007, "ы": 0.073, "ь": 0.073, "э": 0.053, "ю": 0.073, "я": 0.053, "ё": 0.053, "ђ": 0.0, "ѓ": 0.073, "є": 0.053, "ѕ": 0.05, "і": 0.073, "ї": 0.011, "ј": 0.033, "љ": 0.013, "њ": 0.073, "ћ": 0.0, "ќ": 0.073, "ў": 0.023, "џ": 0.073, "–": 0.156, "—": 0.0, "“": 0.054, "„": 0.034, "№": 0.087}, "E500": {"!": 0.074, "\"": 0.04, "#": 0.076, "$": 0.046, "%": 0.049, "&": 0.055, "'": 0.056, "(": 0.078, ")": 0.035, "*": 0.093, "+": 0.13, ",": 0.053, "-": 0.0, ".": 0.081, "/": -0.134, "0": 0.063, "1": 0.156, "2": 0.084, "3": 0.075, "4": 0.073, "5": 0.083, "6": 0.086, "7": 0.073, "8": 0.082, "9": 0.083, ":": 0.081, ";": 0.053, "<": 0.033, "=": 0.134, ">": 0.17, "?": 0.046, "@": 0.055, "A": -0.004, "B": 0.089, "C": 0.073, "D": 0.089, "E": 0.089, "F": 0.089, "G": 0.073, "H": 0.089, "I": 0.089, "J": 0.0308, "K": 0.089, "L": 0.089, "M": 0.089, "N": 0.089, "O": 0.073, "P": 0.089, "Q": 0.073, "R": 0.089, "S": 0.071, "T": 0.013, "U": 0.085, "V": 0.0, "W": 0.014, "X": 0.011, "Y": 0.0, "Z": 0.045, "[": 0.084, "\\": 0.032, "]": 0.019, "^": 0.015, "_": 0.0, "`": 0.098, "a": 0.056, "b": 0.076, "c": 0.059, "d": 0.058, "e": 0.059, "f": 0.028, "g": 0.059, "h": 0.076, "i": 0.076, "j": 0.018, "k": 0.076, "l": 0.076, "m": 0.076, "n": 0.076, "o": 0.059, "p": 0.076, "q": 0.059, "r": 0.076, "s": 0.054, "t": 0.021, "u": 0.076, "v": 0.006, "w": 0.02, "x": 0.015, "y": 0.007, "z": 0.041, "{": 0.05, "|": 0.178, "}": 0.038, "~": 0.092, "¡": 0.074, "¢": 0.152, "£": 0.045, "¤": 0.063, "¥": 0.044, "¦": 0.178, "§": 0.101, "¨": 0.07, "©": 0.067, "ª": 0.038, "«": 0.04, "¬": 0.169, "­": 0.0, "®": 0.07, "¯": 0.065, "°": 0.052, "±": 0.131, "²": 0.0559, "³": 0.051, "´": 0.156, "µ": 0.076, "¶": 0.058, "·": 0.076, "¸": 0.154, "¹": 0.098, "º": 0.04, "»": 0.059, "¼": 0.098, "½": 0.098, "¾": 0.051, "¿": 0.072, "Ё": 0.089, "Ђ": 0.013, "Ѓ": 0.089, "Є": 0.073, "Ѕ": 0.071, "І": 0.089, "Ї": 0.004, "Ј": 0.031, "Љ": 0.005, "Њ": 0.089, "Ћ": 0.013, "Ќ": 0.089, "Ў": -0.003, "Џ": 0.089, "А": -0.004, "Б": 0.089, "В": 0.089, "Г": 0.089, "Д": -0.009, "Е": 0.089, "Ж": -0.008, "З": 0.071, "И": 0.089, "Й": 0.089, "К": 0.089, "Л": 0.005, "М": 0.089, "Н": 0.089, "О": 0.073, "П": 0.089, "Р": 0.089, "С": 0.073, "Т": 0.013, "У": -0.003, "Ф": 0.067, "Х": 0.011, "Ц": 0.089, "Ч": 0.057, "Ш": 0.089, "Щ": 0.089, "Ъ": 0.0, "Ы": 0.089, "Ь": 0.089, "Э": 0.071, "Ю": 0.089, "Я": 0.08, "а": 0.056, "б": 0.059, "в": 0.076, "г": 0.076, "д": 0.008, "е": 0.059, "ж": -0.012, "з": 0.053, "и": 0.076, "й": 0.076, "к": 0.076, "л": 0.008, "м": 0.076, "н": 0.076, "о": 0.059, "п": 0.076, "р": 0.076, "с": 0.059, "т": 0.009, "у": 0.007, "ф": 0.059, "х": 0.015, "ц": 0.076, "ч": 0.056, "ш": 0.076, "щ": 0.076, "ъ": 0.004, "ы": 0.076, "ь": 0.076, "э": 0.053, "ю": 0.076, "я": 0.055, "ё": 0.059, "ђ": 0.0, "ѓ": 0.076, "є": 0.059, "ѕ": 0.054, "і": 0.076, "ї": 0.0, "ј": 0.018, "љ": 0.008, "њ": 0.076, "ћ": 0.0, "ќ": 0.076, "ў": 0.007, "џ": 0.076, "–": 0.12, "—": 0.0, "“": 0.07, "„": 0.053, "№": 0.089}, "G400": {"!": 0.09, "\"": 0.065, "#": 0.045, "$": 0.056, "%": 0.052, "&": 0.045, "'": 0.065, "(": 0.068, ")": 0.056, "*": 0.069, "+": 0.075, ",": 0.046, "-": 0.065, ".": 0.077, "/": -0.021, "0": 0.062, "1": 0.028, "2": 0.048, "3": 0.05, "4": 0.043, "5": 0.053, "6": 0.061, "7": 0.068, "8": 0.052, "9": 0.063, ":": 0.082, ";": 0.051, "<": 0.072, "=": 0.09, ">": 0.099, "?": 0.03, "@": 0.053, "A": 0.039, "B": 0.099, "C": 0.068, "D": 0.099, "E": 0.099, "F": 0.099, "G": 0.068, "H": 0.099, "I": 0.106, "J": 0.031, "K": 0.099, "L": 0.099, "M": 0.099, "N": 0.099, "O": 0.068, "P": 0.099, "Q": 0.068, "R": 0.099, "S": 0.053, "T": 0.049, "U": 0.088, "V": 0.039, "W": 0.045, "X": 0.046, "Y": 0.027, "Z": 0.067, "[": 0.094, "\\": -0.006, "]": 0.059, "^": 0.065, "_": -0.002, "`": 0.144, "a": 0.047, "b": 0.086, "c": 0.054, "d": 0.056, "e": 0.054, "f": 0.044, "g": 0.056, "h": 0.086, "i": 0.088, "j": -0.004, "k": 0.086, "l": 0.093, "m": 0.086, "n": 0.086, "o": 0.054, "p": 0.086, "q": 0.056, "r": 0.086, "s": 0.043, "t": 0.041, "u": 0.078, "v": 0.035, "w": 0.042, "x": 0.039, "y": 0.034, "z": 0.056, "{": 0.056, "|": 0.119, "}": 0.054, "~": 0.073, "¡": 0.09, "¢": 0.058, "£": 0.067, "¤": 0.056, "¥": 0.027, "¦": 0.073, "§": 0.062, "¨": 0.117, "©": 0.053, "ª": 0.058, "«": 0.048, "¬": 0.089, "­": 0.065, "®": 0.053, "¯": 0.092, "°": 0.072, "±": 0.07, "²": 0.0, "³": 0.0, "´": 0.181, "µ": 0.086, "¶": 0.048, "·": 0.077, "¸": 0.15, "¹": 0.0, "º": 0.048, "»": 0.059, "¼": 0.0, "½": 0.0, "¾": 0.0, "¿": 0.048, "Ё": 0.099, "Ђ": 0.048, "Ѓ": 0.099, "Є": 0.068, "Ѕ": 0.053, "І": 0.106, "Ї": 0.013, "Ј": 0.031, "Љ": -0.005, "Њ": 0.099, "Ћ": 0.048, "Ќ": 0.099, "Ў": 0.036, "Џ": 0.099, "А": 0.039, "Б": 0.099, "В": 0.099, "Г": 0.099, "Д": 0.01, "Е": 0.099, "Ж": 0.024, "З": 0.039, "И": 0.099, "Й": 0.099, "К": 0.099, "Л": -0.005, "М": 0.099, "Н": 0.099, "О": 0.068, "П": 0.099, "Р": 0.099, "С": 0.068, "Т": 0.049, "У": 0.036, "Ф": 0.055, "Х": 0.046, "Ц": 0.099, "Ч": 0.073, "Ш": 0.099, "Щ": 0.099, "Ъ": 0.044, "Ы": 0.099, "Ь": 0.099, "Э": 0.037, "Ю": 0.099, "Я": 0.042, "а": 0.047, "б": 0.067, "в": 0.086, "г": 0.086, "д": 0.01, "е": 0.054, "ж": 0.02, "з": 0.036, "и": 0.086, "й": 0.086, "к": 0.086, "л": -0.001, "м": 0.086, "н": 0.086, "о": 0.054, "п": 0.086, "р": 0.086, "с": 0.054, "т": 0.026, "у": 0.034, "ф": 0.058, "х": 0.039, "ц": 0.086, "ч": 0.07, "ш": 0.086, "щ": 0.086, "ъ": 0.02, "ы": 0.086, "ь": 0.086, "э": 0.04, "ю": 0.086, "я": 0.04, "ё": 0.054, "ђ": 0.006, "ѓ": 0.086, "є": 0.053, "ѕ": 0.043, "і": 0.088, "ї": -0.001, "ј": -0.004, "љ": -0.001, "њ": 0.086, "ћ": 0.006, "ќ": 0.086, "ў": 0.034, "џ": 0.086, "–": 0.065, "—": 0.065, "“": 0.072, "„": 0.046, "№": 0.099}, "G500": {"!": 0.08, "\"": 0.06, "#": 0.039, "$": 0.049, "%": 0.048, "&": 0.039, "'": 0.06, "(": 0.063, ")": 0.048, "*": 0.058, "+": 0.071, ",": 0.034, "-": 0.056, ".": 0.068, "/": -0.025, "0": 0.057, "1": 0.026, "2": 0.049, "3": 0.043, "4": 0.036, "5": 0.047, "6": 0.057, "7": 0.068, "8": 0.048, "9": 0.059, ":": 0.073, ";": 0.039, "<": 0.07, "=": 0.086, ">": 0.093, "?": 0.024, "@": 0.053, "A": 0.03, "B": 0.09, "C": 0.059, "D": 0.09, "E": 0.09, "F": 0.09, "G": 0.059, "H": 0.09, "I": 0.097, "J": 0.021, "K": 0.09, "L": 0.09, "M": 0.09, "N": 0.09, "O": 0.059, "P": 0.09, "Q": 0.059, "R": 0.09, "S": 0.043, "T": 0.04, "U": 0.079, "V": 0.03, "W": 0.036, "X": 0.037, "Y": 0.018, "Z": 0.065, "[": 0.088, "\\": -0.011, "]": 0.059, "^": 0.056, "_": -0.002, "`": 0.124, "a": 0.04, "b": 0.076, "c": 0.047, "d": 0.049, "e": 0.047, "f": 0.036, "g": 0.049, "h": 0.076, "i": 0.078, "j": -0.008, "k": 0.076, "l": 0.083, "m": 0.076, "n": 0.076, "o": 0.047, "p": 0.076, "q": 0.049, "r": 0.076, "s": 0.033, "t": 0.034, "u": 0.07, "v": 0.026, "w": 0.032, "x": 0.03, "y": 0.026, "z": 0.052, "{": 0.052, "|": 0.117, "}": 0.05, "~": 0.059, "¡": 0.08, "¢": 0.052, "£": 0.063, "¤": 0.052, "¥": 0.019, "¦": 0.053, "§": 0.058, "¨": 0.089, "©": 0.053, "ª": 0.053, "«": 0.044, "¬": 0.082, "­": 0.056, "®": 0.053, "¯": 0.079, "°": 0.069, "±": 0.069, "²": 0.0, "³": 0.0, "´": 0.16, "µ": 0.075, "¶": 0.04, "·": 0.068, "¸": 0.131, "¹": 0.0, "º": 0.044, "»": 0.053, "¼": 0.0, "½": 0.0, "¾": 0.0, "¿": 0.042, "Ё": 0.09, "Ђ": 0.038, "Ѓ": 0.09, "Є": 0.059, "Ѕ": 0.043, "І": 0.097, "Ї": -0.002, "Ј": 0.021, "Љ": 0.005, "Њ": 0.09, "Ћ": 0.038, "Ќ": 0.09, "Ў": 0.025, "Џ": 0.089, "А": 0.03, "Б": 0.09, "В": 0.09, "Г": 0.09, "Д": 0.01, "Е": 0.09, "Ж": 0.015, "З": 0.032, "И": 0.09, "Й": 0.09, "К": 0.09, "Л": 0.005, "М": 0.09, "Н": 0.09, "О": 0.059, "П": 0.09, "Р": 0.09, "С": 0.059, "Т": 0.04, "У": 0.025, "Ф": 0.047, "Х": 0.037, "Ц": 0.09, "Ч": 0.071, "Ш": 0.09, "Щ": 0.09, "Ъ": 0.035, "Ы": 0.09, "Ь": 0.09, "Э": 0.032, "Ю": 0.09, "Я": 0.036, "а": 0.04, "б": 0.06, "в": 0.076, "г": 0.076, "д": 0.015, "е": 0.047, "ж": 0.009, "з": 0.025, "и": 0.076, "й": 0.076, "к": 0.076, "л": 0.001, "м": 0.076, "н": 0.076, "о": 0.047, "п": 0.076, "р": 0.076, "с": 0.047, "т": 0.019, "у": 0.026, "ф": 0.049, "х": 0.03, "ц": 0.076, "ч": 0.06, "ш": 0.076, "щ": 0.076, "ъ": 0.017, "ы": 0.076, "ь": 0.076, "э": 0.027, "ю": 0.076, "я": 0.028, "ё": 0.047, "ђ": 0.003, "ѓ": 0.076, "є": 0.047, "ѕ": 0.033, "і": 0.078, "ї": -0.017, "ј": -0.008, "љ": 0.001, "њ": 0.075, "ћ": 0.003, "ќ": 0.076, "ў": 0.026, "џ": 0.076, "–": 0.056, "—": 0.056, "“": 0.063, "„": 0.034, "№": 0.078}};
+  var SEL='.intro-l,.cv-kind,.cv-sub,.cv-go,.open .sub,.var-h .txt,.spec,.spot-h p,.sec>.note,.sum>p,.cv h1 span,.cv-what,.open h2,.sec>h2,.var-h h2,.var-n,.spot-h h3,.sub-h,.plan h3,.todo h3,.rx-q,.sum h2,.sum-c b,.how dt,.day time,.cover b';
+  function key(cs){
+    var fam=cs.fontFamily.indexOf('Eurostile')>-1?'E':'G',w=parseInt(cs.fontWeight,10)||400;
+    return fam==='E'?(w>=700?'E900':'E500'):(w>=450?'G500':'G400');
+  }
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      var cs=getComputedStyle(el),t=(el.textContent||'').trim();if(!t)return;
+      var ch=t.charAt(0);if(cs.textTransform==='uppercase')ch=ch.toUpperCase();
+      var b=(BEAR[key(cs)]||{})[ch];if(b==null)return;
+      el.style.position='relative';el.style.left=(-b).toFixed(4)+'em';
+    });
+  }
+  fix();
+  window.kpAlign=fix;
+})();
+
+/* кнопка «Наверх»: появляется после первого экрана */
+(function(){
+  var b=document.getElementById('totop');if(!b)return;
+  function upd(){b.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>window.innerHeight*0.8)}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  b.addEventListener('click',function(){
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.scrollTo({top:0,behavior:calm?'auto':'smooth'});
+    var t=document.getElementById('top');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+  });
+})();
+
+}
+if(document.getElementById("kp"))kpStart();else document.addEventListener("DOMContentLoaded",kpStart);
+})();
+</script>
